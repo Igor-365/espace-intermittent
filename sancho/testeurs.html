@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lieux testeurs et contact, Sancho</title>
+<meta name="description" content="Devenez lieu testeur de Sancho de mai à août 2027, gratuitement. Formulaire de contact et questions fréquentes.">
+<meta property="og:title" content="Lieux testeurs et contact, Sancho">
+<meta property="og:description" content="Devenez lieu testeur de Sancho de mai à août 2027, gratuitement. Formulaire de contact et questions fréquentes.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#050506">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="draft"><b>Premier jet, privé, pas en ligne.</b> À jour de la version 5.153. Exemple fictif : Théâtre des Tilleuls. Les cadres en pointillés dorés sont des notes de travail.</div>
+<header class="nav"><div class="in"><a class="marque" href="index.html">Sancho</a><button class="menu-b" type="button" aria-expanded="false" aria-controls="liens">Menu</button><span class="liens" id="liens"><a class="l" href="fonctionnalites.html">Fonctions</a><a class="l" href="donnees.html">Vos données</a><a class="l" href="tarifs.html">Tarifs</a><a class="l" href="testeurs.html" aria-current="page">Lieux testeurs</a><a class="l" href="intermittents.html">Intermittents</a></span></div></header>
+<main id="contenu">
+<section class="band pt"><div class="in"><div class="filet"></div><h1>Lieux testeurs, de mai à août 2027</h1><p class="lead">Quelques lieux pourront utiliser le logiciel gratuitement pendant l'été 2027, avant l'ouverture des ventes. En échange, vous nous dites surtout ce qui vous plaît le plus, et aussi ce qui manque ou ce qui gêne au quotidien.</p></div></section><section class="band"><div class="in deux"><div><h2>Comment ça se passe</h2><ul class="liste"><li><b>Vous nous écrivez</b><span>Avec le nom du lieu et le nombre de salles.</span></li><li><b>Nous vous envoyons le logiciel</b><span>Avec le guide de mise en route.</span></li><li><b>Vous démarrez la saison</b><span>En important vos tableaux existants.</span></li><li><b>On fait le point chaque mois</b><span>Ce qui vous plaît, ce qui manque.</span></li></ul><h3 style="margin:34px 0 12px">Questions fréquentes</h3>
+   <details><summary>Je travaille déjà sur un tableur, je dois tout ressaisir ?</summary><p>Non. Le logiciel importe vos classeurs Excel (planning, calendrier des actions, inventaire) et vérifie avec vous ce qu'il a compris avant de l'enregistrer.</p></details>
+   <details><summary>Faut-il internet ?</summary><p>Pas pour travailler. Internet sert seulement à envoyer des mails ou à relier le serveur du lieu.</p></details>
+   <details><summary>Les alertes de la convention bloquent-elles le planning ?</summary><p>Non, elles se contentent de signaler. Vous pouvez noter une exception avec son motif, par exemple une dérogation pour un festival. Seule une personne prévue à deux endroits en même temps est une vraie erreur.</p></details>
+   <details><summary>Peut-on travailler à plusieurs ?</summary><p>Plusieurs postes peuvent consulter le même planning sur le serveur du lieu. Le travail à plusieurs métiers est en préparation.</p></details>
+   <details><summary>Et sur Mac ?</summary><p>Une version d'essai existe. La version installée est d'abord prévue pour Windows.</p></details></div>
+<div id="contact"><form class="f" id="form" novalidate><h3>Proposer mon lieu</h3>
+<div class="duo"><div><label for="f-lieu">Nom du lieu</label><input id="f-lieu" name="lieu" required autocomplete="organization"></div><div><label for="f-ville">Ville</label><input id="f-ville" name="ville" autocomplete="address-level2"></div></div>
+<div class="duo"><div><label for="f-type">Type de lieu</label><select id="f-type" name="type"><option>Théâtre</option><option>Salle de musiques actuelles</option><option>Centre culturel</option><option>Festival</option><option>Compagnie en tournée</option><option>Autre</option></select></div><div><label for="f-salles">Nombre de salles</label><input id="f-salles" name="salles" type="number" min="1" inputmode="numeric"></div></div>
+<div class="duo"><div><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" required autocomplete="name"></div><div><label for="f-mail">Votre adresse mail</label><input id="f-mail" name="mail" type="email" required autocomplete="email"></div></div>
+<div><label for="f-msg">Votre message</label><textarea id="f-msg" name="message">Bonjour, notre lieu aimerait tester le logiciel cet été.</textarea></div>
+<button class="btn plein" type="submit">Envoyer</button><div id="f-etat" aria-live="polite"></div>
+<div class="note"><b>Note de travail.</b> Le formulaire n'est relié à rien pour l'instant : il faudra une adresse de contact dédiée au logiciel, et un service d'envoi de formulaire au moment de la mise en ligne.</div></form></div></div></section>
+</main>
+<footer>
+ <div class="in"><span class="marque">Sancho</span><span>Le logiciel de direction technique, fait par un directeur technique pour la direction technique.</span>
+ <span class="liens-pied"><a href="fonctionnalites.html">Fonctions</a><a href="donnees.html">Vos données</a><a href="tarifs.html">Tarifs</a><a href="testeurs.html">Lieux testeurs et contact</a><a href="intermittents.html">Intermittents</a><a href="mentions.html">Mentions légales</a></span></div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
