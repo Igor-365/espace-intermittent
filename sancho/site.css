@@ -327,3 +327,8 @@ html.intro-ouverte,html.intro-ouverte body{overflow:hidden}
 .scene{margin-bottom:24px}
 @media(max-width:760px){#haut{padding-bottom:40px}}
 @media(max-width:760px){header.nav.ouvert{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
+/* bouton Aa : taille du texte (100, 115, 130 %) */
+.aa-b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;margin-right:10px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--acc);font:600 16px/1 var(--display);cursor:pointer;flex:none}
+.aa-b:hover{border-color:var(--acc)}
+header.nav .in{gap:10px}
+@media(min-width:761px){.aa-b{order:3;margin-left:14px;margin-right:0}}

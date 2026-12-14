@@ -31,3 +31,7 @@ if(b&&h){const f=o=>{if(o)h.style.setProperty('--nav-bas',Math.round(h.getBoundi
 b.addEventListener('click',()=>f(!h.classList.contains('ouvert')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('ouvert')){f(false);b.focus()}});
 h.querySelectorAll('a.l').forEach(a=>a.addEventListener('click',()=>f(false)));}}
+
+{const T=[100,115,130],b=document.querySelector('.aa-b'),z=document.querySelectorAll('main,footer'),lire=()=>{let v=100;try{v=+localStorage.getItem('sancho-site-taille')}catch(e){}return T.indexOf(v)<0?100:v},
+poser=v=>{z.forEach(x=>x.style.zoom=v===100?'':v/100);if(b)b.textContent=v===100?'Aa':'Aa '+v+' %'};poser(lire());
+if(b)b.addEventListener('click',()=>{const v=T[(T.indexOf(lire())+1)%T.length];try{localStorage.setItem('sancho-site-taille',String(v))}catch(e){}poser(v)});}
