@@ -29,6 +29,7 @@ button{margin-top:14px;min-height:44px;padding:0 20px;border-radius:10px;border:
 <script>
 // 14-12-2026 (Igor : « je ne peux pas demander ça aux utilisateurs ») : on garde la proposition d'installation de Chrome,
 // la page écrite par Sancho montre alors le bouton « Installer Sancho sur ce téléphone ».
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (x) {} }
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__sanchoInstall = e; try { window.dispatchEvent(new Event('sancho-installable')); } catch (x) {} });
 window.addEventListener('appinstalled', function () { window.__sanchoInstall = null; try { window.dispatchEvent(new Event('sancho-installe')); } catch (x) {} });
 (function () {
