@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050506">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="sancho-192.png">
-<link rel="apple-touch-icon" href="sancho-180.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="sancho-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sancho">
 <title>Sancho – planning</title>
@@ -39,7 +39,7 @@ button{margin-top:14px;min-height:44px;padding:0 20px;border-radius:10px;border:
   var CACHE = 'sancho-drive-' + id;
   function montrer(html, vieux) {
     if (vieux) html = html.replace(/<body([^>]*)>/i, '<body$1><div style="background:#2a2c33;color:#ecedf0;padding:8px 12px;font:14px system-ui">Hors ligne : dernière version enregistrée sur ce téléphone.</div>');
-    var tete = '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="sancho-192.png"><link rel="apple-touch-icon" href="sancho-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sancho">';
+    var tete = '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="sancho-180.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sancho">';
     html = /<head[^>]*>/i.test(html) ? html.replace(/<head([^>]*)>/i, '<head$1>' + tete) : tete + html;
     document.open(); document.write(html); document.close();
   }
