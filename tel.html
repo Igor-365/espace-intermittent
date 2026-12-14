@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050506">
+<title>Sancho – planning</title>
+<style>
+html,body{margin:0;background:#050506;color:#ecedf0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;margin:0 0 6px}
+p{color:#9b9fa9;max-width:34ch;margin:6px auto}
+.or{color:#cdac5f}
+button{margin-top:14px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid #cdac5f;background:#131418;color:#ecedf0;font:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sancho</h1>
+  <p id="msg">Ouverture du planning…</p>
+  <button id="re" hidden onclick="location.reload()">Réessayer</button>
+</main>
+<script>
+(function () {
+  var CLE = 'AIzaSyBYwOarA32V21DW9n52MdGWxbjw6_Ke4m8';
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('d') || '').replace(/[^\w-]/g, '');
+  var msg = document.getElementById('msg');
+  function dire(t) { msg.textContent = t; document.getElementById('re').hidden = false; }
+  if (!id) { dire('Lien incomplet : il manque l’identifiant du fichier. Demande le lien ou le QR code à la régie.'); return; }
+  var CACHE = 'sancho-drive-' + id;
+  function montrer(html, vieux) {
+    if (vieux) html = html.replace(/<body([^>]*)>/i, '<body$1><div style="background:#2a2c33;color:#ecedf0;padding:8px 12px;font:14px system-ui">Hors ligne : dernière version enregistrée sur ce téléphone.</div>');
+    document.open(); document.write(html); document.close();
+  }
+  fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media&supportsAllDrives=true&key=' + CLE, { cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status === 404 || r.status === 403
+        ? 'Le fichier n’est pas partagé ou n’existe plus. Dans Google Drive, partage « Regie-telephone.html » en « Tous les utilisateurs disposant du lien ».'
+        : 'Google Drive répond ' + r.status + '.');
+      return r.text();
+    })
+    .then(function (html) {
+      try { localStorage.setItem(CACHE, html); } catch (e) {}
+      montrer(html, false);
+    })
+    .catch(function (e) {
+      var c = null; try { c = localStorage.getItem(CACHE); } catch (x) {}
+      if (c) montrer(c, true); else dire(e && e.message && e.message.length > 30 ? e.message : 'Pas de réseau, et aucune copie sur ce téléphone. Réessaie avec une connexion.');
+    });
+})();
+</script>
+</body>
+</html>
