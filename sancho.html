@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Sancho</title><meta name="theme-color" content="#050506">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050506;color:#ecedf0;font:17px/1.45 system-ui,sans-serif;padding:24px;box-sizing:border-box;text-align:center}h1{font:600 34px Georgia,serif;color:#cdac5f;margin:0 0 12px}p{color:#c9ccd3;max-width:420px}button{font:600 16px system-ui;padding:12px 20px;border-radius:999px;border:1px solid #cdac5f;background:#cdac5f;color:#050506;margin-top:8px}</style></head>
+<body><div><h1>Sancho</h1><p id="m">Ouverture du planning…</p></div><script>
+/* Sancho : page en ligne qui ouvre le planning du lieu. Sancho allumé : on va sur la page en direct.
+   Sancho éteint : on lit la dernière copie, chiffrée ; la clé n'est que dans l'adresse (après #), jamais envoyée à un serveur. */
+(async function () {
+  var O = 'igor-365', N = 'espace-intermittent', B = 'sancho-donnees', M = document.getElementById('m');
+  function msg(t, re) { M.textContent = t; if (re) { var b = document.createElement('button'); b.textContent = 'Réessayer'; b.onclick = function () { location.reload(); }; M.after(b); } }
+  var h = location.hash.slice(1).split('.'), id = h[0] || '', cle = h[1] || '';
+  if (!/^[0-9a-f]{24}$/.test(id) || cle.length < 40) { msg('Adresse incomplète. Scanne de nouveau le QR code donné par le lieu.'); return; }
+  var CK = 'sancho-l-' + id;
+  function delai(p, ms) { return Promise.race([p, new Promise(function (_, ko) { setTimeout(function () { ko(new Error('délai')); }, ms); })]); }
+  async function direct(live) { if (!live) return false; try { var r = await delai(fetch(live.replace('/?', '/version?') + '&t=' + Date.now(), { cache: 'no-store' }), 3500); return r.ok; } catch (e) { return false; } }
+  var der = null; try { der = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+  if (der && der.live && await direct(der.live)) { location.replace(der.live); return; }
+  async function lire() { var sha = '';
+    try { var b = await delai(fetch('https://api.github.com/repos/' + O + '/' + N + '/branches/' + B, { cache: 'no-store' }), 6000); if (b.ok) sha = (await b.json()).commit.sha; } catch (e) {}
+    var r = await delai(fetch('https://raw.githubusercontent.com/' + O + '/' + N + '/' + (sha || B) + '/s/' + id + '.bin' + (sha ? '' : '?t=' + Date.now()), { cache: 'no-store' }), 25000);
+    if (!r.ok) throw new Error('HTTP ' + r.status); return new Uint8Array(await r.arrayBuffer()); }
+  async function ouvrir(bin) { var s = cle.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    var k = Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); });
+    var key = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+    var z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin.slice(0, 12) }, key, bin.slice(12));
+    return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); }
+  var o = null, garde = false;
+  try { var bin = await lire(); o = await ouvrir(bin); try { var c = await caches.open('sancho-ligne'); await c.put('/' + CK, new Response(bin)); } catch (e) {} }
+  catch (e) { try { var c2 = await caches.open('sancho-ligne'), r2 = await c2.match('/' + CK); if (r2) { o = await ouvrir(new Uint8Array(await r2.arrayBuffer())); garde = true; } } catch (e2) {} }
+  if (!o) { msg('Le planning ne se charge pas : vérifie que le téléphone a du réseau, puis réessaie.', true); return; }
+  try { localStorage.setItem(CK, JSON.stringify({ live: o.live || '' })); } catch (e) {}
+  if (o.live && !(der && der.live === o.live) && await direct(o.live)) { location.replace(o.live); return; }
+  window.__sanchoLigne = { t: o.t || 0, garde: garde, lien: location.href };
+  if (o.f) { try { history.replaceState(null, '', location.pathname + o.f); } catch (e) {} }
+  document.open(); document.write(o.h); document.close();
+})();
+</script></body></html>
