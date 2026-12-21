@@ -54,7 +54,7 @@ function intPlanningVue(z, PL, e) {
     .concat(av.map(jour), [av.length ? null : e('p', { class: 'vide' }, ['Plus de date à venir dans ce planning. Le prochain arrivera par ton lieu.']),
       pa.length ? e('details', { class: 'passes' }, [e('summary', {}, ['Jours passés (' + pa.length + ')'])].concat(pa.map(jour))) : null,
       e('p', { class: 'p', style: 'margin:12px 0 0' }, [(PL.recu ? 'Planning reçu le ' + PL.recu.split('-').reverse().join('/') + '. ' : '') + 'S’il change, ton lieu te renvoie le lien : touche-le et cette page se met à jour.'])])));
-  z.append(e('p', { class: 'p signe' }, ['Page offerte par ' + PL.lieu + ', faite avec Sancho.']));
+  z.append(e('p', { class: 'p signe' }, ['Page offerte par ' + (PL.lieu || 'ton lieu') + ', faite avec Sancho.']));
 }
 function intSsGroupes(SN, R) { var G = SN.grp && SN.grp.length ? SN.grp.map(function (x) { return { n: x[0], l: x[1] || [] }; }) : [{ n: '', l: SN.points || [] }], tous = [].concat.apply([], G.map(function (x) { return x.l; }));
   var plus = Object.keys((R && R.pts) || {}).filter(function (k) { return tous.indexOf(k) < 0; }); if (plus.length) G.push({ n: 'Autres lieux', l: plus }); return G.filter(function (x) { return x.l.length; }); }
@@ -407,7 +407,7 @@ function intMoisNom(ym) { var MO = ['janvier', 'février', 'mars', 'avril', 'mai
           e('label', { class: 'c sw' }, [(function () { var c = e('input', { type: 'checkbox' }); c.checked = !!S.cinqAns; c.onchange = function () { S.cinqAns = this.checked; g(); dessiner(); }; return c; })(), ' 5 ans au régime']),
           e('label', { class: 'c sw' }, [(function () { var c = e('input', { type: 'checkbox' }); c.checked = !!S.plus50; c.onchange = function () { S.plus50 = this.checked; g(); dessiner(); }; return c; })(), ' 50 ans ou plus']),
           e('p', { class: 'p' }, ['Tes données : tes heures et ce que tu tapes restent dans ce téléphone. Rien n’est envoyé sur internet, ni à ton lieu. Heures du lieu à jour au ' + M.edite.split('-').reverse().join('/') + '.'])]));
-        z.append(e('p', { class: 'p signe' }, ['Page offerte par ' + M.lieu + ', faite avec Sancho.']));
+        z.append(e('p', { class: 'p signe' }, ['Page offerte par ' + (M.lieu || 'ton lieu') + ', faite avec Sancho.']));
       }
     }
     document.querySelectorAll('nav button').forEach(function (b) { b.onclick = function () { aller(b.dataset.o); }; if (b.dataset.o === 'planning') b.style.display = PL ? '' : 'none'; });
