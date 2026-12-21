@@ -1,0 +1,2 @@
+/* Sancho : dessin de fond de l’apparence, pour la note SSIAP */
+body{background-image:radial-gradient(60% 45% at 50% 40%, rgba(198, 236, 235, 0.08), rgba(0, 0, 0, 0) 70%), linear-gradient(rgb(2, 51, 52) 0%, rgb(0, 84, 83) 45%, rgb(47, 116, 120) 85%, rgb(74, 135, 139) 100%)!important;background-attachment:fixed!important;background-size:auto, auto!important;background-position:0% 0%, 0% 0%!important;background-repeat:repeat, repeat!important;background-blend-mode:normal, normal!important}
