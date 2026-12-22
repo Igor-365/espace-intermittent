@@ -15,7 +15,25 @@
 :root{color-scheme:dark;--fond:#101C2A;--papier:rgba(20,34,50,.9);--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--doux:#22374D;--acc:#EFE2C6;--acc-doux:#22374D;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
 body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(16,28,42,.38),rgba(16,28,42,.58)),url(fonds/serigraphie.svg) 50% 0/cover no-repeat}
 h1,h2,.nom{font-family:var(--titre);font-weight:800;letter-spacing:.01em}
-option{background:#101C2A;color:#EFE2C6}
+/* menu déroulant de Sancho (volet du téléphone, .dd-*) : jamais le menu du système */
+.dd-b{font:inherit;font-size:17px;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:11px 16px 11px 12px;border:1px solid var(--bord);border-radius:10px;background:var(--champ);color:inherit;text-align:left;cursor:pointer}
+.dd-v{flex:1}.dd-b.vide .dd-v{color:var(--gris)}
+.dd-c{flex:none;width:9px;height:9px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg) translate(-2px,-2px)}
+#dd{--z:1;position:fixed;inset:auto 0 0;width:100%;max-width:600px;max-height:none;margin:0 auto;padding:0;border:0;background:none;color:var(--encre);overflow:visible}
+#dd::backdrop{background:rgba(5,10,16,.68)}
+.dd-bx{max-height:calc(78vh / var(--z));display:flex;flex-direction:column;background:#182839;border-top:3px solid var(--rouge);border-radius:18px 18px 0 0;padding:6px 0 calc(10px + env(safe-area-inset-bottom));animation:dd-m .2s ease-out}
+@keyframes dd-m{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dd-bx{animation:none}}
+.dd-bx::before{content:"";flex:none;width:40px;height:4px;border-radius:2px;background:var(--bord);margin:6px auto 4px}
+.dd-h{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px 20px}.dd-h h2{margin:0;font-size:24px}
+.dd-x{width:46px;height:46px;border:0;background:none;color:var(--encre);display:grid;place-items:center;cursor:pointer;padding:0}
+.dd-q{margin:0 16px 8px;width:auto}
+.dd-l{overflow:auto;padding:0 8px;overscroll-behavior:contain}
+.dd-i{font:inherit;font-weight:500;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px 8px 12px;border:0;border-radius:12px;background:none;color:var(--encre);text-align:left;cursor:pointer}
+.dd-i+.dd-i{box-shadow:0 -1px 0 var(--trait)}.dd-n{flex:1}
+@media (hover:hover){.dd-i:hover{background:var(--doux)}}.dd-i:active{background:var(--doux)}.dd-i[aria-selected=true]{background:var(--doux);font-weight:700}
+.dd-i[aria-selected=true]::after{content:"";flex:none;width:8px;height:14px;margin-right:4px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg) translate(-2px,-2px)}
+.dd-i.rien{color:var(--gris)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:var(--fond)}
@@ -35,7 +53,7 @@ main{padding:16px 14px calc(40px + env(safe-area-inset-bottom));max-width:600px;
 .carte{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:18px;margin-bottom:16px}
 label.c{display:block;margin:12px 0;font-size:16px}
 label.c>span{display:block;margin-bottom:4px}
-input,select,textarea{font:inherit;font-size:17px;width:100%;padding:11px 12px;border:1px solid var(--bord);border-radius:10px;background:var(--champ);color:inherit;min-height:48px}
+input,textarea{font:inherit;font-size:17px;width:100%;padding:11px 12px;border:1px solid var(--bord);border-radius:10px;background:var(--champ);color:inherit;min-height:48px}
 textarea{min-height:92px;resize:vertical}
 input::placeholder,textarea::placeholder{color:var(--gris);opacity:.85}
 .coche{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:12px 0}
@@ -115,7 +133,7 @@ const ICO = {
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7.5 8 5.5 8-5.5"/>', lien: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   crayon: '<path d="M4.5 19.5 5.5 15 16 4.5l3.5 3.5L9 18.5z"/><path d="m14 6.5 3.5 3.5"/>', carte: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 15.5a3 3 0 0 1 6 0M14.5 10h3M14.5 13.5h2.5"/>',
   oeil: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', enregistrer: '<path d="M5 3.5h11l3.5 3.5v13.5H5z"/><path d="M8.5 3.5v4.5h6V3.5M8.5 20.5v-6h7v6"/>',
-  qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/>', envoyer: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/>', loupe: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>', suite: '<path d="M9 5l7 7-7 7"/>'
+  qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/>', envoyer: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/>', loupe: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>', suite: '<path d="M9 5l7 7-7 7"/>', fermer: '<path d="M6 6l12 12M18 6 6 18"/>'
 };
 
 /* ===== 2. Petits outils ===== */
@@ -206,9 +224,31 @@ function dire(t, non) { DIT = { t, non }; }
 const bt = (i, t, f, sec, a) => e('button', { type: 'button', class: 'b' + (sec ? ' sec' : ''), onclick: f, ...a }, i ? ico(i) : null, t);
 $('retour').onclick = revenir;
 
+// Menu déroulant de Sancho : un volet qui monte du bas, avec une coche sur le choix en cours. choix = [[valeur, texte, icône]]
+const sansAccent = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function menu(id, nom, choix, val, change, effacer) {
+  const v = e('span', { class: 'dd-v' }), b = e('button', { type: 'button', class: 'dd-b', id, 'aria-haspopup': 'dialog' }, v, e('span', { class: 'dd-c', 'aria-hidden': 'true' }));
+  const poserV = x => { const c = choix.find(y => y[0] === x); b.value = x; v.textContent = c ? c[1] : x || 'Choisir'; b.classList.toggle('vide', !x); b.setAttribute('aria-label', nom + ' : ' + v.textContent); };
+  b.onclick = () => {
+    const fermer = () => D.close(), prendre = x => { poserV(x); fermer(); if (change) change(x); };
+    const L = choix.map(([x, t, i]) => e('button', { type: 'button', class: 'dd-i', role: 'option', 'data-v': x, 'aria-selected': x === b.value ? 'true' : 'false', onclick: () => prendre(x) }, i ? ico(i) : null, e('span', { class: 'dd-n' }, t)));
+    const l = e('div', { class: 'dd-l', role: 'listbox', 'aria-label': nom }, L, effacer && b.value ? e('button', { type: 'button', class: 'dd-i rien', onclick: () => prendre('') }, 'Effacer ce choix') : null);
+    const bx = e('div', { class: 'dd-bx' }, e('div', { class: 'dd-h' }, e('h2', null, nom), e('button', { type: 'button', class: 'dd-x', 'aria-label': 'Fermer', onclick: fermer }, ico('fermer'))),
+      choix.length > 8 ? e('input', { class: 'dd-q', type: 'search', placeholder: 'Chercher dans la liste…', 'aria-label': 'Chercher dans la liste', oninput: ev => L.forEach(x => { x.hidden = !sansAccent(x.textContent).includes(sansAccent(ev.target.value)); }) }) : null, l);
+    const D = e('dialog', { id: 'dd', 'aria-label': nom, style: '--z:' + ta / 100 }, bx); bx.style.zoom = ta / 100;
+    D.onclick = ev => { if (ev.target === D) fermer(); };
+    D.onkeydown = ev => { const s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (!s) return; ev.preventDefault(); const V = [...l.children].filter(x => !x.hidden), i = V.indexOf(document.activeElement); if (V.length) V[i < 0 ? 0 : (i + s + V.length) % V.length].focus(); };
+    D.onclose = () => { D.remove(); document.documentElement.style.overflow = ''; b.focus({ preventScroll: true }); };
+    document.body.append(D); document.documentElement.style.overflow = 'hidden'; D.showModal();
+    const la = L.find(x => x.getAttribute('aria-selected') === 'true') || L[0]; la.focus(); la.scrollIntoView({ block: 'nearest' });
+  };
+  poserV(val || ''); return b;
+}
+
 function ligneFiche(F, f) { return e('button', { type: 'button', class: 'ligne', onclick: f }, ico(FICHES[F.k].icone), e('span', null, e('b', null, titre(F)), e('small', null, [FICHES[F.k].nom, FICHES[F.k].sous(F.d)].filter(Boolean).join(' · '))), ico('suite')); }
 function accueil() {
-  const choix = e('select', { id: 'type' }, Object.entries(FICHES).map(([k, D]) => e('option', { value: k }, D.nom)));
+  const choix = menu('type', 'Je suis', Object.entries(FICHES).map(([k, D]) => [k, D.nom, D.icone]), 'int');
+  const souci = e('p', { role: 'status', style: 'margin:8px 0 0' });
   const coller = e('input', { id: 'coller', placeholder: 'https://…', autocomplete: 'off' });
   const liste = e('div'), tri = [...CARNET].sort((a, b) => titre(a).localeCompare(titre(b), 'fr'));
   const montrer = q => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), L = tri.filter(F => n(titre(F) + ' ' + FICHES[F.k].nom + ' ' + JSON.stringify(Object.values(F.d))).includes(n(q)));
@@ -224,7 +264,10 @@ function accueil() {
       CARNET.length > 5 ? e('label', { class: 'c' }, e('span', null, 'Chercher'), e('input', { id: 'chercher', type: 'search', oninput: ev => montrer(ev.target.value) })) : null,
       CARNET.length ? liste : e('p', { class: 'p' }, 'Les fiches qu’on t’envoie se rangent ici quand tu ouvres leur lien.'),
       e('label', { class: 'c' }, e('span', null, 'Ajouter une fiche avec son lien'), coller),
-      bt(null, 'Ouvrir ce lien', async () => { const F = await deLien(coller.value); if (F) aller(() => recue(F)); else { dire('Ce lien ne contient pas de fiche. Copie-le en entier depuis le mail.', true); accueil(); scrollTo(0, 0); } }, true)),
+      bt(null, 'Ouvrir ce lien', async () => { const F = await deLien(coller.value); if (F) aller(() => recue(F)); else alerte(souci, !coller.value.trim() ? 'Colle d’abord le lien reçu par mail.'
+        : /#[fg]/.test(coller.value) ? 'Ce lien est incomplet. Copie-le en entier depuis le mail.'
+        : /fiche\.html/.test(coller.value) ? 'C’est l’adresse de la page, sans fiche dedans. Le lien d’une fiche est bien plus long : il est dans le mail reçu.'
+        : 'Ce n’est pas le lien d’une fiche. Il est dans le mail reçu.'); }, true), souci),
     e('p', { class: 'signe' }, 'Tout reste dans ce téléphone.')]);
 }
 
@@ -235,7 +278,7 @@ function remplir(F) {
   function champ(o, [k, t, ty, aide]) {
     const id = 'c' + (++rang), pose = ev => { o[k] = ev.target.value; note(); };
     let c;
-    if (Array.isArray(ty)) c = e('select', { id, onchange: pose }, e('option', { value: '' }, 'Choisir'), ty.map(x => e('option', { value: x, selected: o[k] === x }, x)));
+    if (Array.isArray(ty)) c = menu(id, t, ty.map(x => [x, x]), o[k], v => { o[k] = v; note(); }, true);
     else if (ty === 'z') { c = e('textarea', { id, placeholder: aide, oninput: pose }); c.value = o[k] || ''; }
     else { c = e('input', { id, type: { tel: 'tel', mail: 'email', url: 'url', date: 'date', jour: 'date' }[ty] || 'text', inputmode: ty === 'n' ? 'numeric' : null, placeholder: aide, 'data-k': k, autocomplete: o === F.d ? { prenom: 'given-name', nom: F.k === 'int' ? 'family-name' : 'organization', tel: 'tel', mail: 'email', cp: 'postal-code', adresse: 'street-address', ville: 'address-level2' }[k] || 'off' : 'off', oninput: pose }); c.value = o[k] || ''; }
     return e('label', { class: 'c', for: id }, e('span', null, t), c);
@@ -243,7 +286,7 @@ function remplir(F) {
   function liste([k, t, , P]) {
     const z = e('div'), L = F.d[k] = F.d[k] || [];
     const dessin = () => z.replaceChildren(e('h3', { style: 'margin-top:14px' }, t), ...L.map(x => e('div', { class: 'sous' }, P.champs.map(c => champ(x, c)), e('button', { type: 'button', class: 'lien fin', onclick: () => { L.splice(L.indexOf(x), 1); note(); dessin(); } }, 'Retirer'))),
-      e('button', { type: 'button', class: 'lien', onclick: () => { L.push({}); dessin(); const s = z.querySelectorAll('.sous'); s[s.length - 1].querySelector('input,select').focus({ preventScroll: true }); } }, 'Ajouter ' + P.un));
+      e('button', { type: 'button', class: 'lien', onclick: () => { L.push({}); dessin(); const s = z.querySelectorAll('.sous'); s[s.length - 1].querySelector('input,.dd-b').focus({ preventScroll: true }); } }, 'Ajouter ' + P.un));
     dessin(); return z;
   }
   const blocs = D.blocs.map(([t, champs]) => e('section', { class: 'carte' }, e('h2', null, t), champs.map(c => c[2] === 'liste' ? liste(c) : champ(F.d, c))));
