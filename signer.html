@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<!-- Sancho · Signer un contrat sur son téléphone. © tous droits réservés.
+     Aucune donnée sur ce serveur : le contrat voyage dans l'adresse, après le #, et ne quitte pas le téléphone sans le mail envoyé par la personne. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#101C2A">
+<title>Contrat à signer – Sancho</title>
+<link rel="icon" href="icone-192.png">
+<style>
+@font-face{font-family:"Archivo titre";src:url(fonds/archivo-titre.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:dark;--fond:#101C2A;--papier:rgba(20,34,50,.94);--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--acc:#EFE2C6;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(16,28,42,.38),rgba(16,28,42,.58)),url(fonds/serigraphie.svg) 50% 0/cover no-repeat}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{background:var(--fond)}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--encre);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--fond);border-bottom:3px solid var(--rouge)}
+h1,h2,h3{font-family:var(--titre);font-weight:800;letter-spacing:.01em;line-height:1.25;margin:0}h1{font-size:23px}h2{font-size:22px;margin-bottom:10px}h3{font-size:18px;margin:20px 0 4px}
+p{margin:0 0 10px}.p{color:var(--gris);font-size:16px}header .p{margin:0}
+main{padding:16px 14px calc(40px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
+.carte{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:18px;margin-bottom:16px}
+.partie{border-top:1px solid var(--trait);padding-top:10px;margin-top:10px}.br{white-space:pre-line}
+.coche{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:12px 0}.coche input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.b{font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 8px;margin-top:10px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--sur-acc);cursor:pointer;text-decoration:none;text-align:center}
+.b.sec{background:var(--champ);border-color:var(--bord);color:var(--encre);font-weight:500}
+canvas{display:block;width:100%;aspect-ratio:565/165;background:#fff;border-radius:10px;touch-action:none}
+.sig{display:block;width:100%;max-width:320px;height:auto;background:#fff;border-radius:10px;margin:6px 0 12px}
+.non{color:var(--autre);font-weight:600}.non:empty{display:none}
+.emp{font-size:16px;color:var(--gris)}
+@media print{@page{size:A4;margin:16mm}:root{--encre:#111;--gris:#444;--trait:#999;--papier:#fff;--fond:#fff}html,body{background:#fff}body{font:11pt Georgia,serif}body::before,header,.non-imp{display:none!important}main{max-width:none;padding:0}.carte{border:0;padding:0;border-radius:0}h2{font-size:16pt}h3{font-size:11pt;break-after:avoid}.fin{break-inside:avoid}.sig{max-width:70mm}.emp{font-size:8.5pt}}
+</style></head>
+<body>
+<header><h1 id="titre">Contrat à signer</h1><p class="p" id="stitre">Sancho</p></header>
+<main id="z"><noscript><p class="carte">Cette page a besoin de JavaScript pour montrer le contrat.</p></noscript></main>
+<script>
+(function () {
+'use strict';
+var z = document.getElementById('z'), B = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function el(t, a) { var n = document.createElement(t); Object.keys(a || {}).forEach(function (k) { if (/^on/.test(k)) n.addEventListener(k.slice(2), a[k]); else if (a[k] != null) n.setAttribute(k, a[k]); }); [].slice.call(arguments, 2).forEach(function (x) { if (x != null) n.append(x); }); return n; }
+function b64(u) { var b = ''; u.forEach(function (x) { b += String.fromCharCode(x); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function de64(s) { return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); }
+async function flux(u, T) { return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer()); }
+async function empreinte(t) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+function quand(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }); }
+function dessiner(c, code) {   // les traits d'une signature
+  var g = c.getContext('2d'); g.strokeStyle = g.fillStyle = '#111'; g.lineWidth = 4; g.lineCap = g.lineJoin = 'round';
+  String(code || '').split('.').forEach(function (tr) { var L = []; for (var i = 0; i + 1 < tr.length; i += 2) { var n = B.indexOf(tr[i]) * 64 + B.indexOf(tr[i + 1]); if (n >= 0) L.push([(n % 113) * 5, Math.floor(n / 113) * 5]); }
+    if (!L.length) return; g.beginPath(); if (L.length === 1) { g.arc(L[0][0], L[0][1], 2, 0, 7); g.fill(); return; } g.moveTo(L[0][0], L[0][1]); L.slice(1).forEach(function (p) { g.lineTo(p[0], p[1]); }); g.stroke(); }); }
+function image(code, alt) { var c = el('canvas', { width: 565, height: 165 }); dessiner(c, code); return el('img', { class: 'sig', alt: alt, src: c.toDataURL('image/png') }); }
+function dire(h, t) { z.replaceChildren(el('section', { class: 'carte' }, el('h2', {}, h), el('p', {}, t))); }
+function garder(k, v) { try { if (v) localStorage.setItem(k, JSON.stringify(v)); return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return v || null; } }
+var T = function (x) { return typeof x === 'string' ? x : ''; }, LT = function (x) { return Array.isArray(x) ? x.map(T).filter(Boolean) : []; };
+
+async function ouvrir() {
+  var m = /^#([sr])([\w-]{20,})$/.exec(location.hash);
+  if (!m) return dire('Rien à signer ici', location.hash.length > 1 ? 'Ce lien est incomplet. Ouvre-le directement depuis le mail reçu, ou demande au lieu de le renvoyer.' : 'Pour signer un contrat, ouvre le lien reçu par mail de ton employeur.');
+  if (m[1] === 'r') return dire('Réponse signée', 'Ce lien est la réponse d’un salarié. Le lieu colle le mail entier dans Sancho, en haut des Embauches.');
+  if (typeof DecompressionStream === 'undefined' || !window.crypto || !crypto.subtle) return dire('Téléphone trop ancien', 'Ce navigateur ne sait pas ouvrir le contrat. Mets-le à jour, essaie sur un ordinateur, ou demande le contrat en papier.');
+  var txt, o; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(await flux(de64(m[2]), new DecompressionStream('deflate-raw'))); o = JSON.parse(txt); if (o.v !== 1 || !/^[\w-]{10,40}$/.test(o.id) || !Array.isArray(o.a)) throw 0; }
+  catch (e) { return dire('Contrat illisible', 'Le lien a été coupé. Ouvre-le directement depuis le mail reçu, ou demande au lieu de le renvoyer.'); }
+  montrer(o, await empreinte(txt));
+}
+function montrer(o, h, S0) {
+  var cle = 'sancho-contrat-' + o.id, S = S0 || garder(cle); if (S && S.h !== h) S = null;
+  document.getElementById('stitre').textContent = T(o.l); document.getElementById('titre').textContent = S ? 'Contrat signé' : 'Contrat à signer';
+  var doc = el('section', { class: 'carte' }, el('h2', {}, T(o.t)), el('p', { class: 'p' }, T(o.s)), el('div', { class: 'partie' }, el('b', {}, 'Entre'), el('p', { class: 'br' }, LT(o.e).join('\n'))), el('div', { class: 'partie' }, el('b', {}, 'Et'), el('p', { class: 'br' }, LT(o.d).join('\n'))));
+  o.a.forEach(function (a) { a = LT(a); doc.append(el('h3', {}, a[0] || ''), el('p', { class: 'br' }, a[1] || '')); });
+  var fin = el('div', { class: 'fin partie' }, el('p', {}, T(o.f)), el('b', {}, 'L’Employeur' + (T(o.q) ? ', ' + T(o.q) : '')), image(T(o.z), 'Signature de l’employeur')); doc.append(fin);
+  if (S) fin.append(el('b', {}, 'Le Salarié, ' + T(o.n) + ', lu et approuvé'), image(S.z, 'Ta signature'), el('p', { class: 'emp' }, 'Signé à distance avec Sancho. Employeur : ' + quand(o.le) + '. Salarié : ' + quand(S.le) + '. Empreinte du texte signé (SHA-256) : ' + h));
+  z.replaceChildren(doc, S ? envoyer(o, h, S, cle) : signer(o, h, cle)); }
+function signer(o, h, cle) {
+  var c = el('canvas', { width: 565, height: 165, role: 'img', 'aria-label': 'Zone pour signer au doigt' }), g = c.getContext('2d'), L = [], non = el('p', { class: 'non', role: 'alert' }), lu = el('input', { type: 'checkbox', id: 'lu' });
+  c.addEventListener('pointerdown', function (e) { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) {}
+    var r = c.getBoundingClientRect(), pt = function (v) { return [Math.max(0, Math.min(564, (v.clientX - r.left) * 565 / r.width)), Math.max(0, Math.min(164, (v.clientY - r.top) * 165 / r.height))]; }, d = pt(e), t = [d]; L.push(t); non.textContent = '';
+    g.strokeStyle = g.fillStyle = '#111'; g.lineWidth = 4; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.arc(d[0], d[1], 2, 0, 7); g.fill();
+    function mv(v) { var p = pt(v); if (Math.abs(p[0] - d[0]) + Math.abs(p[1] - d[1]) < 5) return; g.beginPath(); g.moveTo(d[0], d[1]); g.lineTo(p[0], p[1]); g.stroke(); d = p; t.push(p); }
+    function up() { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); }
+    c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); });
+  var code = function () { return L.map(function (t) { return t.map(function (p) { var n = Math.min(32, Math.round(p[1] / 5)) * 113 + Math.min(112, Math.round(p[0] / 5)); return B[n >> 6] + B[n & 63]; }).join(''); }).join('.'); };
+  return el('section', { class: 'carte non-imp' }, el('h2', {}, 'Ta signature'), el('p', {}, 'Une question sur le contrat ? Demande au lieu avant de signer.'),
+    el('label', { class: 'coche' }, lu, el('span', {}, 'Je suis ' + T(o.n) + ', j’ai lu le contrat et je l’accepte.')), c, el('button', { class: 'b sec', type: 'button', onclick: function () { L = []; g.clearRect(0, 0, 565, 165); } }, 'Effacer la signature'), non,
+    el('button', { class: 'b', type: 'button', onclick: function () { var s = code(); if (!lu.checked) { non.textContent = 'Coche d’abord la case « j’ai lu le contrat ».'; return; } if (s.length < 12) { non.textContent = 'Signe d’abord dans le cadre blanc.'; return; }
+      var S = { h: h, z: s, le: new Date().toISOString() }; garder(cle, S); montrer(o, h, S); window.scrollTo(0, document.body.scrollHeight); } }, 'Signer le contrat'));
+}
+function envoyer(o, h, S, cle) {
+  var boite = el('section', { class: 'carte non-imp' }, el('h2', {}, 'Plus qu’à l’envoyer'), el('p', {}, 'Tant que le mail n’est pas parti, le lieu n’a pas ta signature.')), dit = el('p', { class: 'p', role: 'status' });
+  (async function () {
+    var r = b64(await flux(new TextEncoder().encode(JSON.stringify({ v: 1, id: o.id, h: h, z: S.z, le: S.le })), new CompressionStream('deflate-raw')));
+    var corps = 'Bonjour,\n\nVoici mon contrat signé : ' + T(o.s) + '.\n\nÀ coller en entier dans Sancho, en haut des Embauches :\n' + location.href.split('#')[0] + '#r' + r + '\n\n' + T(o.n), mail = /^[^\s@?&]+@[^\s@?&]+$/.test(T(o.m)) ? o.m : '';
+    boite.append(el('a', { class: 'b', href: 'mailto:' + encodeURIComponent(mail).replace('%40', '@') + '?subject=' + encodeURIComponent('Contrat signé · ' + T(o.n) + ' · ' + T(o.s)) + '&body=' + encodeURIComponent(corps) }, 'Envoyer par mail'),
+      el('button', { class: 'b sec', type: 'button', onclick: async function () { try { await navigator.clipboard.writeText(corps); dit.textContent = 'Copié : colle-le dans un mail' + (mail ? ' à ' + mail : '') + '.'; } catch (e) { dit.textContent = 'La copie est bloquée sur ce téléphone : utilise « Envoyer par mail ».'; } } }, 'Copier la réponse'),
+      el('button', { class: 'b sec', type: 'button', onclick: function () { window.print(); } }, 'Garder mon exemplaire (PDF)'),
+      el('button', { class: 'b sec', type: 'button', onclick: function () { try { localStorage.removeItem(cle); } catch (e) {} montrer(o, h); } }, 'Recommencer ma signature'), dit);
+  })();
+  return boite;
+}
+addEventListener('hashchange', ouvrir); ouvrir();
+})();
+</script>
+</body></html>
