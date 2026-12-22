@@ -100,7 +100,7 @@ function intSsiapVue(z, SN, e) {
       L.push((R.dep ? 'Ronde de départ (fermeture)' : n ? 'Ronde ' + (n + 1) : 'Ronde d’arrivée (ouverture)') + (R.debut ? ' (' + R.debut + ')' : '') + ' : ' + vus.length + (vus.length > 1 ? ' lieux vus' : ' lieu vu') + ' sur ' + P.length + (non.length && vus.length ? ', pas vus : ' + non.join(', ') : '')); });
     var A = N.anom.map(function (a) { return a.t + (a.ou ? ' (' + a.ou + ')' : '') + ' à ' + a.h; }); if (N.autre) A.push(N.autre);
     L.push(A.length ? 'Anomalies : ' + A.join(' ; ') : 'Aucune anomalie.'); if (N.rem) L.push('Remarque : ' + N.rem);
-    return L.join('\n') + (LIEN ? '\n\nPour la ranger dans la Régie : clic droit sur ce lien › Copier l’adresse du lien, puis reviens dans la Régie.\n' + LIEN : ''); }
+    return L.join('\n') + (LIEN ? '\n\nPour la ranger dans Sancho : clic droit sur ce lien › Copier l’adresse du lien, puis reviens dans Sancho.\n' + LIEN : ''); }
   function coche(on, txt, h, f) { var c = e('input', { type: 'checkbox' }); c.checked = !!on; c.onchange = function () { f(this.checked); };
     return e('label', { class: 'sr' }, [c, e('span', {}, [txt]), e('small', {}, [h || ''])]); }
   function dessiner() {
@@ -186,8 +186,8 @@ function intSsiapLu(z, O, e) {
     z.append(b); });
   z.append(e('div', { class: 'carte' }, [e('h2', {}, ['Anomalies'])].concat(A.length ? A.map(function (a) { return e('div', { class: 'l anom' }, [a]); }) : [e('p', { class: 'p' }, ['Aucune anomalie.'])],
     [N.rem ? e('p', { class: 'sous' }, [e('b', {}, ['Remarque : ']), N.rem]) : null])));
-  z.append(e('div', { class: 'carte' }, [e('h2', {}, ['Ranger la note']), e('p', { class: 'p' }, ['Touche le bouton, puis reviens dans la Régie : elle range la note toute seule (sinon Ctrl+V sur n’importe quel écran). La note va dans le rapport du soir et le registre de sécurité.']),
-    e('button', { class: 'b large', onclick: function () { var t = location.href, me = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { me.textContent = 'Copié ✓ Reviens dans la Régie'; }, function () { prompt('Copie ce lien :', t); }); } }, ['Copier pour la Régie'])]));
+  z.append(e('div', { class: 'carte' }, [e('h2', {}, ['Ranger la note']), e('p', { class: 'p' }, ['Touche le bouton, puis reviens dans Sancho : la note se range toute seule (sinon Ctrl+V sur n’importe quel écran). La note va dans le rapport du soir et le registre de sécurité.']),
+    e('button', { class: 'b large', onclick: function () { var t = location.href, me = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { me.textContent = 'Copié ✓ Reviens dans Sancho'; }, function () { prompt('Copie ce lien :', t); }); } }, ['Copier pour Sancho'])]));
 }
 function intFdrVue(z, F, e) {
   if (F && F.th && !window.__fdTh && typeof intSsTheme === 'function') { window.__fdTh = 1; var fs = document.createElement('style'); fs.textContent = 'html.ss-fond body .carte,html.ss-fond body #z>p{background-color:color-mix(in srgb,var(--papier) 86%,transparent)!important}html.ss-fond body #z>p{padding:8px 12px;border-radius:10px}html.ss-fond body #z :is(p,li) a:not(.b){color:var(--encre)}'; document.head.append(fs); try { intSsTheme({ th: F.th }); } catch (x) {} }   // le motif choisi dans Sancho ; l'apparence prise par la personne sur son téléphone passe avant
