@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<!-- Sancho · Fiches d'identité (intermittent, compagnie, association, théâtre). © tous droits réservés.
+     Aucune donnée sur ce serveur : la fiche voyage dans l'adresse, après le #, et reste dans le téléphone. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma fiche">
+<title>Ma fiche – Sancho</title>
+<meta name="claude:search" content="Page téléphone de Sancho pour remplir une fiche d'identité du spectacle (intermittent, compagnie, association, théâtre), la partager par mail, lien ou QR code, et garder les fiches reçues dans un carnet. Formulaire simple, clair ou sombre.">
+<link rel="manifest" href="fiche.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<style>
+/* mêmes couleurs et mêmes formes que la page « Mes heures » (index.html) */
+:root{color-scheme:light dark;--fond:#F4F3EF;--papier:#FFFFFF;--encre:#1F2328;--gris:#5A606A;--trait:#E2E0DA;--bord:#8A8E96;--doux:#EEECE7;--acc:#2E5A9E;--acc-doux:#E3EAF5;--sur-acc:#FFFFFF;--autre:#9A4A12}
+@media (prefers-color-scheme:dark){:root{--fond:#111317;--papier:#1A1D22;--encre:#ECEDEF;--gris:#A3A9B3;--trait:#2A2E35;--bord:#6E7580;--doux:#22262C;--acc:#8DB0EC;--acc-doux:#243248;--sur-acc:#0F1622;--autre:#E7A06C}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--fond)}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--encre);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--fond);border-bottom:1px solid var(--trait)}
+header div{flex:1}
+h1{font-size:20px;line-height:1.25;margin:0}
+h2{font-size:19px;line-height:1.3;margin:0 0 10px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 10px}
+.p{color:var(--gris);font-size:16px}
+header .p{margin:0}
+.rond{flex:none;width:46px;height:46px;border-radius:23px;border:1px solid var(--trait);background:var(--papier);color:var(--encre);font:600 18px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;padding:0}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{padding:16px 14px calc(40px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto}
+.carte{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:18px;margin-bottom:16px}
+label.c{display:block;margin:12px 0;font-size:16px}
+label.c>span{display:block;margin-bottom:4px}
+input,select,textarea{font:inherit;font-size:17px;width:100%;padding:11px 12px;border:1px solid var(--bord);border-radius:10px;background:var(--papier);color:inherit;min-height:48px}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--gris);opacity:.85}
+.coche{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:12px 0}
+.coche input{width:24px;height:24px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.b{font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:10px 8px;margin-top:10px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--sur-acc);cursor:pointer;text-decoration:none;text-align:center}
+.b.sec{background:none;border-color:var(--bord);color:var(--encre);font-weight:500}
+.lien{font:inherit;background:none;border:0;color:var(--acc);font-weight:600;min-height:44px;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+.lien.fin{color:var(--autre);font-weight:500}
+.ligne{font:inherit;color:inherit;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--doux);border:0;border-radius:12px;padding:12px 14px;margin-top:10px;min-height:60px;cursor:pointer}
+.ligne span{flex:1}.ligne b{display:block}.ligne small{font-size:16px;color:var(--gris);display:block}
+.sous{border:1px solid var(--trait);border-radius:12px;padding:4px 14px 6px;margin:12px 0}
+dl{margin:0}
+dl div{padding:9px 0;border-top:1px solid var(--trait)}
+dl div:first-child{border-top:0;padding-top:0}
+dt{color:var(--gris);font-size:16px}dd{margin:0;white-space:pre-line}
+dd a{color:var(--acc);display:inline-block;padding:2px 0}
+.nom{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:2px 0 4px}
+.depasse{color:var(--autre);font-weight:600}
+.dit{background:var(--acc-doux);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.dit:empty{display:none}
+.dit.non{background:none;border:1px solid var(--autre);color:var(--autre)}
+.qr{background:#fff;border-radius:12px;padding:8px;margin:12px auto 0;max-width:320px}.qr svg{display:block;width:100%;height:auto}
+.mail{white-space:pre-line;background:var(--doux);border-radius:12px;padding:12px 14px;font-size:16px;max-height:340px;overflow:auto}
+.signe{text-align:center;color:var(--gris);font-size:16px;margin:6px 0 0}
+</style></head>
+<body>
+<header><button class="rond" id="retour" type="button" aria-label="Retour" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="titre">Mes fiches</h1><p class="p" id="stitre">Sancho</p></div><button class="rond" id="aa" type="button" aria-label="Taille du texte" title="Taille du texte">Aa</button></header>
+<main id="z"></main>
+<script>
+/* ===== 1. Les quatre fiches =====
+   Champ : [clé, titre, type, aide]. Types : t texte, tel, mail, url, date, n nombre, z zone, ou une liste = menu déroulant.
+   Un champ « liste » contient des sous-fiches qu'on peut ajouter. Les clés communes (raison, siret, licence, adresse, cp, ville, tel, mail,
+   contact, ficheTech, teaser) sont celles que Sancho utilise déjà (Fiche entreprise, Compagnies, Fiche technique du lieu). */
+// Ce qu'il faut pour un contrat de cession, une convention ou une embauche (contrats publics de 2026, DPAE sur service-public.gouv.fr)
+const FORMES = ['Association loi 1901', 'SARL ou EURL', 'SAS ou SASU', 'SCOP ou SCIC', 'Entreprise individuelle', 'Collectivité ou établissement public', 'Autre'];
+const CONTRAT = licence => ['Pour le contrat ou la convention', [['raison', 'Raison sociale (si différente du nom)'], ['forme', 'Forme juridique', FORMES], ['siret', 'SIRET', 'n'], ['ape', 'Code APE', 't', '90.01Z'],
+  ...(licence ? [['licence', 'Licences d’entrepreneur de spectacles', 't', 'PLATESV-…']] : []), ['tva', 'TVA', ['Non assujetti', 'Assujetti']], ['tvaNum', 'N° de TVA intracommunautaire (si assujetti)'],
+  ['representant', 'Qui signe : prénom et nom'], ['qualite', 'En qualité de', 't', 'président, directrice, gérant…'], ['mailContrat', 'Mail pour envoyer le contrat', 'mail'],
+  ['assureur', 'Assurance responsabilité civile', 't', 'assureur et n° de contrat'], ['assuranceFin', 'Attestation valable jusqu’au', 'date']]];
+const REQUIS = { int: [], cie: ['forme', 'adresse', 'cp', 'ville', 'siret', 'ape', 'licence', 'representant', 'qualite'],
+  asso: ['adresse', 'cp', 'ville', 'representant', 'qualite', 'assureur'], lieu: ['forme', 'adresse', 'cp', 'ville', 'siret', 'ape', 'licence', 'representant', 'qualite'] };
+const A_PART = { cie: 'À demander à part : RIB, attestation d’assurance, et attestation de vigilance Urssaf à partir de 5 000 € HT.',
+  asso: 'À demander à part : attestation d’assurance, statuts et composition du bureau.', lieu: 'À demander à part : RIB, et attestation d’assurance si besoin.' };
+// Infos libres, avec ou sans lien, sur les quatre fiches
+const INFOS = ['Autres infos', [['infos', 'Infos libres', 'liste', { un: 'une info', champs: [['titre', 'Titre', 't', 'hébergement, parking, partenaire…'], ['detail', 'Info', 'z'], ['url', 'Lien (facultatif)', 'url']] }]]];
+const FICHES = {
+  int: { nom: 'Intermittent', article: 'ma fiche d’intermittent', icone: 'personne',
+    titre: d => [d.prenom, d.nom].filter(Boolean).join(' '), sous: d => [d.metier, d.ville].filter(Boolean).join(' · '),
+    blocs: [
+      ['Identité', [['prenom', 'Prénom'], ['nom', 'Nom'], ['metier', 'Métier', 't', 'régie lumière, son, plateau, comédienne…'], ['annexe', 'Régime', ['Technicien (annexe 8)', 'Artiste (annexe 10)', 'Les deux']]]],
+      ['Contact', [['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail'], ['ville', 'Ville', 't', 'la commune suffit, pas l’adresse'], ['rayon', 'Se déplace jusqu’à (km)', 'n'], ['permis', 'Permis', ['Aucun', 'B', 'B et remorque (BE)', 'Poids lourd (C)', 'Super lourd (CE)']]]],
+      ['Compétences', [['presentation', 'Présentation', 'z', 'consoles, logiciels, expériences…'], ['site', 'CV ou site (lien)', 'url'],
+        ['habilitations', 'Habilitations', 'liste', { un: 'une habilitation', champs: [['titre', 'Laquelle', ['Électrique BT', 'Travail en hauteur', 'CACES nacelle', 'CACES chariot', 'Accroche et levage', 'Secouriste (SST)', 'SSIAP 1', 'SSIAP 2', 'Autre']], ['detail', 'Précision'], ['fin', 'Valable jusqu’au', 'date']] }]]],
+      INFOS] },   // embauche : la « Fiche d'embauche » de Sancho existe déjà, avec réponse chiffrée ; rien de tout ça ici
+  cie: { nom: 'Compagnie', article: 'la fiche de la compagnie', icone: 'masque', titre: d => d.nom, sous: d => [d.discipline, d.ville].filter(Boolean).join(' · '),
+    structure: true, blocs: [
+      ['La compagnie', [['nom', 'Nom de la compagnie'], ['discipline', 'Discipline', 't', 'théâtre, danse, cirque, musique…'], ['adresse', 'Adresse du siège'], ['cp', 'Code postal', 'n'], ['ville', 'Ville']]],
+      ['Les contacts', [['contact', 'Contact principal'], ['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail'], ['contacts', 'Autres contacts', 'liste', { un: 'un contact', champs: [['role', 'Rôle', ['Administration', 'Production, diffusion', 'Régie générale', 'Technique', 'Communication', 'Artistique']], ['nom', 'Nom'], ['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail']] }]]],
+      ['Les liens', [['site', 'Site de la compagnie', 'url'], ['dossier', 'Dossier de présentation (lien)', 'url'], ['liens', 'Autres liens', 'liste', { un: 'un lien', champs: [['titre', 'Quoi', ['Photos', 'Vidéos', 'Revue de presse', 'Dossier pédagogique', 'Facebook', 'Instagram', 'YouTube ou Vimeo', 'Dossier partagé (Drive, WeTransfer…)', 'Billetterie', 'Autre']], ['detail', 'Précision'], ['url', 'Lien', 'url']] }]]],
+      ['Les spectacles', [['spectacles', 'Spectacles', 'liste', { un: 'un spectacle', champs: [['titre', 'Titre'], ['duree', 'Durée'], ['age', 'Public', 't', 'tout public, dès 6 ans…'], ['equipe', 'Personnes en tournée', 'n'], ['plateau', 'Plateau minimum', 't', 'ouverture × profondeur × hauteur'], ['montage', 'Temps de montage'], ['ficheTech', 'Fiche technique (lien)', 'url'], ['teaser', 'Teaser (lien)', 'url'], ['dossier', 'Dossier du spectacle (lien)', 'url'], ['photos', 'Photos (lien)', 'url']] }], ['notes', 'À savoir', 'z']]], INFOS, CONTRAT(true)] },
+  asso: { nom: 'Association', article: 'la fiche de l’association', icone: 'equipe', titre: d => d.nom, sous: d => [d.activite, d.ville].filter(Boolean).join(' · '),
+    structure: true, blocs: [
+      ['L’association', [['nom', 'Nom de l’association'], ['activite', 'Activité', 't', 'danse amateur, chorale, école de musique…'], ['rna', 'Numéro RNA', 't', 'W suivi de 9 chiffres, sur le récépissé'], ['adresse', 'Adresse du siège'], ['cp', 'Code postal', 'n'], ['ville', 'Ville'], ['site', 'Site', 'url']]],
+      ['Les contacts', [['contact', 'Contact pour la venue'], ['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail']]],
+      ['Pour l’accueil', [['personnes', 'Nombre de participants habituel', 'n'], ['besoins', 'Besoins habituels', 'z', 'loges, micros, vidéo, bar, répétition la veille…']]], INFOS, CONTRAT(false)] },
+  lieu: { nom: 'Théâtre ou lieu', article: 'la fiche du lieu', icone: 'lieu', titre: d => d.nom, sous: d => d.ville || '',
+    structure: true, blocs: [
+      ['Le lieu', [['nom', 'Nom du lieu'], ['adresse', 'Adresse'], ['cp', 'Code postal', 'n'], ['ville', 'Ville']]],
+      ['Les contacts', [['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail'], ['contacts', 'Équipe', 'liste', { un: 'un contact', champs: [['role', 'Rôle', ['Direction', 'Direction technique', 'Régie générale', 'Programmation', 'Administration', 'Billetterie', 'Communication']], ['nom', 'Nom'], ['tel', 'Téléphone', 'tel'], ['mail', 'Mail', 'mail']] }]]],
+      ['Les liens', [['site', 'Site du théâtre', 'url'], ['saison', 'Programme de la saison (lien)', 'url'], ['liens', 'Autres liens', 'liste', { un: 'un lien', champs: [['titre', 'Quoi', ['Billetterie', 'Photos', 'Logo et charte', 'Plan d’accès', 'Visite virtuelle', 'Facebook', 'Instagram', 'Dossier partagé (Drive, WeTransfer…)', 'Autre']], ['detail', 'Précision'], ['url', 'Lien', 'url']] }]]],
+      ['Les salles et l’accès', [['salles', 'Salles', 'liste', { un: 'une salle', champs: [['nom', 'Nom de la salle'], ['jauge', 'Jauge', 'n'], ['ouverture', 'Ouverture de scène'], ['profondeur', 'Profondeur'], ['hauteur', 'Hauteur sous perches'], ['equipement', 'Équipement', 'z']] }], ['acces', 'Accès et livraison', 'z', 'quai, hauteur de porte, stationnement du camion…'], ['ficheTech', 'Fiche technique (lien)', 'url'], ['plans', 'Plans (lien)', 'url']]], INFOS, CONTRAT(true)] }
+};
+const ICO = {
+  personne: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>', masque: '<path d="M5 4.5h14v6.5a7 7 0 0 1-14 0z"/><path d="M9 10h.01M15 10h.01M9.5 14a3.5 3.5 0 0 0 5 0"/>',
+  equipe: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.5a3.2 3.2 0 0 1 0 6.2M17.5 14a5.5 5.5 0 0 1 3 5.5"/>', lieu: '<path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7.5 8 5.5 8-5.5"/>', lien: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  crayon: '<path d="M4.5 19.5 5.5 15 16 4.5l3.5 3.5L9 18.5z"/><path d="m14 6.5 3.5 3.5"/>', carte: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 15.5a3 3 0 0 1 6 0M14.5 10h3M14.5 13.5h2.5"/>',
+  oeil: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', enregistrer: '<path d="M5 3.5h11l3.5 3.5v13.5H5z"/><path d="M8.5 3.5v4.5h6V3.5M8.5 20.5v-6h7v6"/>',
+  qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/>', envoyer: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/>', loupe: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>', suite: '<path d="M9 5l7 7-7 7"/>'
+};
+
+/* ===== 2. Petits outils ===== */
+const ADRESSE = 'https://igor-365.github.io/espace-intermittent/fiche.html';
+const EN_LIGNE = /^(igor-365\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const $ = id => document.getElementById(id);
+function e(t, a, ...k) { const n = document.createElement(t); for (const x in a || {}) { if (a[x] == null || a[x] === false) continue; if (x.startsWith('on')) n[x] = a[x]; else n.setAttribute(x, a[x] === true ? '' : a[x]); } n.append(...k.flat().filter(c => c != null && c !== false)); return n; }
+function ico(n) { const s = document.createElement('span'); s.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; return s.firstChild; }
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (x) { return d; } };
+const poser = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (x) { return false; } };
+const jour = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const fr = iso => /^\d{4}-\d\d-\d\d$/.test(iso || '') ? iso.split('-').reverse().join('/') : String(iso || '');
+const texte = v => typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
+const url = u => { u = texte(u); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (x) { return ''; } };
+
+/* ===== 3. Mes fiches et le carnet (dans ce téléphone) ===== */
+let MES = lire('sancho-mes-fiches', []), CARNET = lire('sancho-carnet', []), gardeOk = true;
+if (!Array.isArray(MES)) MES = []; if (!Array.isArray(CARNET)) CARNET = [];
+const nettoyer = L => L.map(propre).filter(Boolean);   // ce qui n'est plus dans les fiches s'efface aussi du téléphone
+const garder = () => { gardeOk = poser('sancho-mes-fiches', MES) && poser('sancho-carnet', CARNET); };
+const champDe = (k, c) => FICHES[k].blocs.flatMap(b => b[1]).find(x => x[0] === c);
+const manque = F => REQUIS[F.k].filter(c => !F.d[c]).map(c => champDe(F.k, c)[1].replace(/ :.*$/, '').toLowerCase().replace(/siret/, 'SIRET').replace(/ape$/, 'APE'));
+const titre = F => FICHES[F.k].titre(F.d) || 'Sans nom';
+// Une fiche reçue ne contient que ce que ses champs prévoient : le reste est écarté
+function propre(F) {
+  if (!F || !Object.hasOwn(FICHES, F.k) || !F.d || typeof F.d !== 'object' || !/^[\w-]{6,40}$/.test(F.id || '')) return null;
+  if (F.d.responsable && !F.d.representant) F.d.representant = F.d.responsable;
+  const d = {}, prendre = (o, champs, dans) => champs.forEach(([k, , ty, plus]) => {
+    if (ty === 'liste') { const L = (Array.isArray(o[k]) ? o[k] : []).slice(0, 40).map(x => { const y = {}; if (x && typeof x === 'object') prendre(x, plus.champs, y); return y; }).filter(y => Object.keys(y).length); if (L.length) dans[k] = L; }
+    else { const v = texte(o[k]).slice(0, 4000); if (v) dans[k] = v; } });
+  FICHES[F.k].blocs.forEach(([, c]) => prendre(F.d, c, d));
+  return { v: 1, k: F.k, id: F.id, maj: /^\d{4}-\d\d-\d\d$/.test(F.maj || '') ? F.maj : jour(), n: +F.n || 0, t: F.t === 1 || !!FICHES[F.k].structure ? 1 : 0, d };
+}
+
+/* ===== 4. Le lien : la fiche entière, compressée, après le # (jamais envoyé au serveur) ===== */
+const b64 = u => { let b = ''; u.forEach(x => { b += String.fromCharCode(x); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const de64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const flux = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+async function lien(F) {
+  const u = new TextEncoder().encode(JSON.stringify(propre(F)));
+  try { return ADRESSE + '#f' + b64(await flux(u, new CompressionStream('deflate-raw'))); } catch (x) { return ADRESSE + '#g' + b64(u); }   // téléphone ancien : sans compression
+}
+async function deLien(t) {
+  const m = /#([fg])([\w-]{10,})/.exec(t || ''); if (!m) return null;
+  try { let u = de64(m[2]); if (m[1] === 'f') u = await flux(u, new DecompressionStream('deflate-raw')); return propre(JSON.parse(new TextDecoder().decode(u))); } catch (x) { return null; }
+}
+
+/* ===== 5. Lire une fiche, à l'écran et en texte ===== */
+function valeur(ty, v) { return ty === 'date' || ty === 'jour' ? fr(v) : v; }
+function lignes(F) {   // [titre du bloc, [[titre, valeur, type]]]
+  return FICHES[F.k].blocs.map(([t, champs]) => [t, champs.flatMap(([k, ti, ty, plus]) => {
+    if (ty !== 'liste') return F.d[k] ? [[ti.replace(/ \((si .*|lien)\)$/, '').replace(/^Qui signe.*/, 'Représentant légal'), valeur(ty, F.d[k]), ty, F.d[k]]] : [];
+    return (F.d[k] || []).map(x => { const c = plus.champs.filter(y => x[y[0]]); if (!c.length) return null;
+      return [ti.replace(/^Autres liens$/, 'Lien').replace(/^Infos libres$/, 'Info').replace(/s$/, ''), c.map(y => [y[1].replace(/ \((lien|facultatif)\)$/, ''), valeur(y[2], x[y[0]]), y[2], x[y[0]]]), 'groupe']; }).filter(Boolean); })]).filter(b => b[1].length);
+}
+function texteContrat(F) {   // structures : prêt à coller dans un contrat ou une convention
+  const d = F.d, L = [], a = (t, v) => { if (v) L.push(t + ' : ' + v); }, adr = [d.adresse, [d.cp, d.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  L.push(d.raison && d.raison !== d.nom ? d.raison + ' (' + d.nom + ')' : d.nom || ''); a('Forme juridique', d.forme); a('Adresse', adr); a('SIRET', d.siret); a('Code APE', d.ape); a('N° RNA', d.rna); a('Licences d’entrepreneur de spectacles', d.licence);
+    a('TVA', d.tva); a('N° de TVA intracommunautaire', d.tvaNum); a('Représentant légal', [d.representant, d.qualite].filter(Boolean).join(', ')); a('Assurance responsabilité civile', d.assureur);
+  a('Téléphone', d.tel); a('Mail', d.mailContrat || d.mail); return L.join('\n');
+}
+function texteFiche(F, l) {
+  const T = [titre(F), FICHES[F.k].nom + ' · fiche du ' + fr(F.maj), ''];
+  lignes(F).forEach(([t, L]) => { T.push(t.toUpperCase()); L.forEach(([a, v, ty]) => T.push(ty === 'groupe' ? '- ' + v.map((x, i) => i ? x[0] + ' : ' + x[1] : x[1]).join(', ') : a + ' : ' + v)); T.push(''); });
+  T.push('Ouvrir la fiche, l’enregistrer dans son carnet :', l, '', 'Envoyé avec Sancho, le logiciel de direction technique du spectacle.', 'Faire sa propre fiche, gratuitement : ' + ADRESSE);
+  return T.join('\n');
+}
+function ddDe(v, ty) {
+  if (ty === 'tel') return e('a', { href: 'tel:' + v.replace(/[^\d+]/g, '') }, v);
+  if (ty === 'mail') return e('a', { href: 'mailto:' + encodeURIComponent(v).replace('%40', '@') }, v);
+  if (ty === 'url') { const u = url(v); return u ? e('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, v) : v; }
+  return v;
+}
+function vueFiche(F) {
+  const D = FICHES[F.k], z = [e('section', { class: 'carte' }, e('p', { class: 'p', style: 'margin:0' }, D.nom), e('p', { class: 'nom' }, titre(F)), D.sous(F.d) ? e('p', { style: 'margin:0' }, D.sous(F.d)) : null, e('p', { class: 'p', style: 'margin:6px 0 0' }, 'À jour au ' + fr(F.maj)))];
+  lignes(F).forEach(([t, L]) => z.push(e('section', { class: 'carte' }, e('h2', null, t), e('dl', null, L.map(([a, v, ty, brut]) => e('div', null, e('dt', null, a),
+    ty === 'groupe' ? v.map((x, i) => { const fini = x[2] === 'date' && x[3] < jour(); return e('dd', { class: fini ? 'depasse' : null }, i ? x[0] + ' : ' : '', i ? ddDe(x[1], x[2]) : e('b', null, ddDe(x[1], x[2])), fini ? ' (date dépassée)' : ''); })
+      : e('dd', { class: ty === 'date' && brut < jour() ? 'depasse' : null }, ddDe(v, ty), ty === 'date' && brut < jour() ? ' (date dépassée)' : '')))))));
+  return z;
+}
+
+/* ===== 6. Les écrans ===== */
+let PILE = [], DIT = null;
+function ecran(t, st, k) { $('titre').textContent = t; $('stitre').textContent = st; document.title = t + ' – Sancho'; $('retour').hidden = PILE.length < 2; $('z').replaceChildren(...[DIT ? e('p', { class: 'dit' + (DIT.non ? ' non' : ''), role: 'status' }, DIT.t) : null, ...k].flat().filter(Boolean)); DIT = null; }
+function aller(f, remplacer, nom) { if (remplacer) PILE.pop(); if (nom && PILE.length && PILE[PILE.length - 1].nomEcran === nom) PILE.pop(); f.nomEcran = nom; PILE.push(f); f(); scrollTo(0, 0); }
+function revenir() { PILE.pop(); if (!PILE.length) PILE.push(accueil); PILE[PILE.length - 1](); scrollTo(0, 0); }
+function dire(t, non) { DIT = { t, non }; }
+const bt = (i, t, f, sec, a) => e('button', { type: 'button', class: 'b' + (sec ? ' sec' : ''), onclick: f, ...a }, i ? ico(i) : null, t);
+$('retour').onclick = revenir;
+
+function ligneFiche(F, f) { return e('button', { type: 'button', class: 'ligne', onclick: f }, ico(FICHES[F.k].icone), e('span', null, e('b', null, titre(F)), e('small', null, [FICHES[F.k].nom, FICHES[F.k].sous(F.d)].filter(Boolean).join(' · '))), ico('suite')); }
+function accueil() {
+  const choix = e('select', { id: 'type' }, Object.entries(FICHES).map(([k, D]) => e('option', { value: k }, D.nom)));
+  const coller = e('input', { id: 'coller', placeholder: 'https://…', autocomplete: 'off' });
+  const liste = e('div'), tri = [...CARNET].sort((a, b) => titre(a).localeCompare(titre(b), 'fr'));
+  const montrer = q => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), L = tri.filter(F => n(titre(F) + ' ' + FICHES[F.k].nom + ' ' + JSON.stringify(Object.values(F.d))).includes(n(q)));
+    liste.replaceChildren(...(L.length ? L.map(F => ligneFiche(F, () => aller(() => recue(F)))) : [e('p', { class: 'p', style: 'margin-top:12px' }, 'Aucune fiche ne correspond.')])); };
+  if (tri.length) montrer('');
+  ecran('Mes fiches', 'Sancho', [
+    MES.length ? e('section', { class: 'carte' }, e('h2', null, MES.length > 1 ? 'Mes fiches' : 'Ma fiche'), MES.map(F => ligneFiche(F, () => aller(() => mienne(F), false, 'fiche ' + F.id)))) : null,
+    e('section', { class: 'carte' }, e('h2', null, MES.length ? 'Faire une autre fiche' : 'Faire ma fiche'),
+      MES.length ? null : e('p', null, 'Tu la remplis une fois, puis tu l’envoies à chaque lieu où tu vas. Rien à installer, pas de compte.'),
+      e('label', { class: 'c' }, e('span', null, 'Je suis'), choix),
+      bt('crayon', 'Commencer', () => { const F = { v: 1, k: choix.value, id: (crypto.randomUUID ? crypto.randomUUID() : 'f' + Date.now() + Math.random().toString(36).slice(2, 10)), maj: jour(), n: 0, t: FICHES[choix.value].structure ? 1 : 0, d: {} }; aller(() => remplir(F)); }, false, { id: 'commencer' })),
+    e('section', { class: 'carte' }, e('h2', null, 'Mon carnet' + (CARNET.length ? ' (' + CARNET.length + ')' : '')),
+      CARNET.length > 5 ? e('label', { class: 'c' }, e('span', null, 'Chercher'), e('input', { id: 'chercher', type: 'search', oninput: ev => montrer(ev.target.value) })) : null,
+      CARNET.length ? liste : e('p', { class: 'p' }, 'Les fiches qu’on t’envoie se rangent ici quand tu ouvres leur lien.'),
+      e('label', { class: 'c' }, e('span', null, 'Ajouter une fiche avec son lien'), coller),
+      bt(null, 'Ouvrir ce lien', async () => { const F = await deLien(coller.value); if (F) aller(() => recue(F)); else { dire('Ce lien ne contient pas de fiche. Copie-le en entier depuis le mail.', true); accueil(); scrollTo(0, 0); } }, true)),
+    e('p', { class: 'signe' }, 'Tout reste dans ce téléphone.')]);
+}
+
+function remplir(F) {
+  const D = FICHES[F.k], etat = e('p', { class: 'p', role: 'status', style: 'text-align:center' }, '');
+  const note = () => { F.maj = jour(); F.n = Date.now(); if (!MES.includes(F)) MES.push(F); garder(); etat.textContent = gardeOk ? 'Gardé sur ce téléphone.' : 'Ce navigateur ne garde rien : envoie ta fiche avant de fermer la page.'; };
+  let rang = 0;
+  function champ(o, [k, t, ty, aide]) {
+    const id = 'c' + (++rang), pose = ev => { o[k] = ev.target.value; note(); };
+    let c;
+    if (Array.isArray(ty)) c = e('select', { id, onchange: pose }, e('option', { value: '' }, 'Choisir'), ty.map(x => e('option', { value: x, selected: o[k] === x }, x)));
+    else if (ty === 'z') { c = e('textarea', { id, placeholder: aide, oninput: pose }); c.value = o[k] || ''; }
+    else { c = e('input', { id, type: { tel: 'tel', mail: 'email', url: 'url', date: 'date', jour: 'date' }[ty] || 'text', inputmode: ty === 'n' ? 'numeric' : null, placeholder: aide, 'data-k': k, autocomplete: o === F.d ? { prenom: 'given-name', nom: F.k === 'int' ? 'family-name' : 'organization', tel: 'tel', mail: 'email', cp: 'postal-code', adresse: 'street-address', ville: 'address-level2' }[k] || 'off' : 'off', oninput: pose }); c.value = o[k] || ''; }
+    return e('label', { class: 'c', for: id }, e('span', null, t), c);
+  }
+  function liste([k, t, , P]) {
+    const z = e('div'), L = F.d[k] = F.d[k] || [];
+    const dessin = () => z.replaceChildren(e('h3', { style: 'margin-top:14px' }, t), ...L.map(x => e('div', { class: 'sous' }, P.champs.map(c => champ(x, c)), e('button', { type: 'button', class: 'lien fin', onclick: () => { L.splice(L.indexOf(x), 1); note(); dessin(); } }, 'Retirer'))),
+      e('button', { type: 'button', class: 'lien', onclick: () => { L.push({}); dessin(); const s = z.querySelectorAll('.sous'); s[s.length - 1].querySelector('input,select').focus({ preventScroll: true }); } }, 'Ajouter ' + P.un));
+    dessin(); return z;
+  }
+  const blocs = D.blocs.map(([t, champs]) => e('section', { class: 'carte' }, e('h2', null, t), champs.map(c => c[2] === 'liste' ? liste(c) : champ(F.d, c))));
+  if (D.structure) blocs.unshift(chercheStructure(F, note));
+  const partage = e('input', { type: 'checkbox', id: 'transmettre', onchange: ev => { F.t = ev.target.checked ? 1 : 0; note(); } }); partage.checked = !!F.t;
+  ecran(titre(F) === 'Sans nom' ? 'Nouvelle fiche' : titre(F), D.nom, [blocs,
+    D.structure ? null : e('section', { class: 'carte' }, e('h2', null, 'Qui peut la voir'), e('label', { class: 'coche' }, partage, e('span', null, 'Le lieu qui reçoit ma fiche peut la transmettre à un autre lieu')),
+      e('p', { class: 'p', style: 'margin:0' }, 'Pas de numéro de sécurité sociale, d’adresse ni de RIB ici. Pour une embauche, un lieu équipé de Sancho t’envoie sa fiche salarié, avec une réponse chiffrée.')),
+    bt(null, 'Valider', () => { if (titre(F) === 'Sans nom') { alerte(etat, 'Il manque le nom.'); return; } if (!F.d.mail && !F.d.tel) { alerte(etat, 'Il manque un téléphone ou un mail.'); return; }
+      note(); dire('Fiche enregistrée. Tu peux l’envoyer.'); aller(() => mienne(F), true, 'fiche ' + F.id); }, false, { id: 'valider' }), etat]);
+}
+function alerte(n, t) { n.textContent = t; n.style.color = 'var(--autre)'; }
+
+const formeDe = c => { c = String(c || ''); return /^92/.test(c) ? FORMES[0] : /^54/.test(c) ? FORMES[1] : /^57/.test(c) ? FORMES[2] : /^1/.test(c) ? FORMES[4] : /^(7|41)/.test(c) ? FORMES[5] : ''; };
+// Structures : l'annuaire public des entreprises (État) remplit le SIRET et l'adresse
+function chercheStructure(F, note) {
+  const q = e('input', { id: 'annuaire', placeholder: 'nom et ville, ou SIRET', autocomplete: 'off' }), r = e('div', { role: 'status' });
+  const go = async () => { const t = q.value.trim(); if (t.length < 3) return; r.replaceChildren(e('p', { class: 'p' }, 'Recherche…'));
+    try {
+      const num = t.replace(/\s/g, ''), R = await fetch('https://recherche-entreprises.api.gouv.fr/search?per_page=5&q=' + encodeURIComponent(/^\d{9,14}$/.test(num) ? num : t)); if (!R.ok) throw 0;
+      const L = (await R.json()).results || [];
+      r.replaceChildren(...(L.length ? L.map(x => { const s = x.siege || {}, rue = [s.numero_voie, s.indice_repetition, s.type_voie, s.libelle_voie].filter(Boolean).join(' ');
+        return e('button', { type: 'button', class: 'ligne', onclick: () => { const v = { siret: s.siret, adresse: rue, cp: s.code_postal, ville: s.libelle_commune, raison: x.nom_raison_sociale, rna: (x.complements || {}).identifiant_association, ape: s.activite_principale || x.activite_principale, forme: formeDe(x.nature_juridique) };
+          if (!F.d.nom) F.d.nom = x.nom_raison_sociale || x.nom_complet || '';
+          const connus = FICHES[F.k].blocs.flatMap(b => b[1]).map(c => c[0]); Object.keys(v).forEach(k => { if (v[k] && connus.includes(k) && !(k === 'raison' && v[k] === F.d.nom)) F.d[k] = String(v[k]); });
+          note(); dire('Rempli depuis l’annuaire. Vérifie, puis complète les contacts.'); remplir(F); scrollTo(0, 0); } }, ico('lieu'), e('span', null, e('b', null, x.nom_complet || ''), e('small', null, [rue, s.code_postal, s.libelle_commune].filter(Boolean).join(' '))));
+      }) : [e('p', { class: 'p', style: 'margin-top:12px' }, 'Rien trouvé. Essaie avec la ville ou le SIRET, ou remplis à la main.')]));
+    } catch (x) { r.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, EN_LIGNE ? 'L’annuaire ne répond pas. Remplis à la main.' : 'La recherche marchera quand la page sera en ligne. Remplis à la main pour l’essai.')); } };
+  q.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } };
+  return e('section', { class: 'carte' }, e('h2', null, 'Remplir plus vite'), e('label', { class: 'c', for: 'annuaire' }, e('span', null, 'Chercher dans l’annuaire public des entreprises'), q), bt('loupe', 'Chercher', go, true), r);
+}
+
+function mienne(F) {
+  ecran('Ma fiche', titre(F), [
+    e('section', { class: 'carte' }, bt('envoyer', 'Envoyer ma fiche', () => aller(() => envoyer(F, true)), false, { id: 'envoyer' }), bt('crayon', 'Modifier', () => aller(() => remplir(F)), true)),
+    manque(F).length ? e('p', { class: 'dit' }, 'Pour un contrat, il manque encore : ' + manque(F).join(', ') + '.') : null,
+    vueFiche(F),
+    e('p', { style: 'text-align:center' }, effacer('Effacer cette fiche', () => { MES = MES.filter(x => x.id !== F.id); garder(); dire('Fiche effacée de ce téléphone.'); revenir(); }))]);
+}
+function effacer(t, f) { let sur = false; const b = e('button', { type: 'button', class: 'lien fin', onclick: () => { if (sur) return f(); sur = true; b.textContent = 'Toucher encore pour confirmer'; setTimeout(() => { sur = false; b.textContent = t; }, 4000); } }, t); return b; }
+
+async function envoyer(F, amoi) {
+  const l = await lien(F), corps = texteFiche(F, l), objet = 'Fiche ' + FICHES[F.k].nom.toLowerCase() + ' : ' + titre(F), st = e('p', { class: 'p', role: 'status', style: 'margin:10px 0 0' });
+  const dest = e('input', { id: 'dest', type: 'email', placeholder: 'regie@theatre.fr', autocomplete: 'off' });
+  const copier = async (t, quoi) => { try { await navigator.clipboard.writeText(t); st.textContent = quoi + ' copié. Colle-le dans ton message.'; } catch (x) { st.textContent = 'La copie est bloquée ici : appuie longtemps sur le texte ci-dessous pour le copier.'; } };
+  const qr = e('div');
+  const faireQr = async () => { if (l.length > 1400) { qr.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, 'Cette fiche est trop longue pour un QR code facile à lire. Envoie-la par mail.')); return; }
+    if (!window.qrcode) await new Promise((ok, non) => document.head.append(e('script', { src: 'qrcode.js', onload: ok, onerror: non }))).catch(() => {});
+    try { const q = qrcode(0, 'L'); q.addData(l); q.make(); const c = e('div', { class: 'qr', role: 'img', 'aria-label': 'QR code de la fiche' }); c.innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); qr.replaceChildren(c, e('p', { class: 'p', style: 'text-align:center;margin-top:8px' }, 'À scanner avec l’appareil photo de l’autre téléphone.')); }
+    catch (x) { qr.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, 'QR code impossible ici. Envoie la fiche par mail.')); } };
+  ecran(amoi ? 'Envoyer ma fiche' : 'Transmettre la fiche', titre(F), [
+    e('section', { class: 'carte' }, e('h2', null, 'Par mail'), e('label', { class: 'c', for: 'dest' }, e('span', null, 'À qui (tu peux aussi le remplir dans ta messagerie)'), dest),
+      bt('mail', 'Préparer le mail', () => { location.href = 'mailto:' + encodeURIComponent(dest.value.trim()).replace('%40', '@') + '?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps); st.textContent = EN_LIGNE ? 'Le mail s’ouvre dans ta messagerie : vérifie-le et envoie-le.' : 'Dans cet essai, le mail peut ne pas s’ouvrir : regarde son texte plus bas, ou copie-le.'; }, false, { id: 'mailer' }),
+      bt('lien', 'Copier le texte du mail', () => copier(corps, 'Texte'), true), st),
+    e('section', { class: 'carte' }, e('h2', null, 'Autrement'),
+      navigator.share && EN_LIGNE ? bt('envoyer', 'SMS, WhatsApp…', () => navigator.share({ title: objet, text: titre(F) + ' : ma fiche, envoyée avec Sancho', url: l }).catch(() => {}), true) : null,
+      bt('lien', 'Copier le lien', () => copier(l, 'Lien'), true), bt('qr', 'Montrer le QR code', faireQr, true, { id: 'faire-qr' }), qr),
+    amoi ? bt('oeil', 'Voir ce que le lieu reçoit', async () => { const R = await deLien(l); aller(() => recue(R, true)); }, true, { id: 'apercu' }) : null,
+    e('section', { class: 'carte', style: 'margin-top:16px' }, e('h2', null, 'Le mail'), e('p', { class: 'p' }, 'Objet : ' + objet), e('div', { class: 'mail', tabindex: '0' }, corps)),
+    amoi ? e('p', { class: 'p' }, 'Conseil : envoie-la aussi à toi-même. Si tu changes de téléphone, ouvre ce mail pour la reprendre.') : null]);
+}
+
+function recue(F, essai) {
+  const moi = MES.find(x => x.id === F.id), deja = CARNET.find(x => x.id === F.id), vieux = deja && deja.n > F.n, neuf = deja && deja.n < F.n;
+  const ranger = () => { CARNET = CARNET.filter(x => x.id !== F.id).concat(F); garder(); dire(gardeOk ? 'Fiche rangée dans ton carnet.' : 'Ce navigateur ne garde rien : la fiche n’a pas pu être rangée.', !gardeOk); recue(F); scrollTo(0, 0); };
+  if (essai) dire('Aperçu : voilà ce que le lieu voit quand il touche le lien.');
+  else if (vieux) dire('Tu as déjà une version plus récente de cette fiche, du ' + fr(deja.maj) + '.');
+  else if (neuf) dire('Mise à jour d’une fiche de ton carnet (la tienne date du ' + fr(deja.maj) + ').');
+  const M = manque(F), sc = e('p', { class: 'p', role: 'status', style: 'margin:10px 0 0' }), clip = async t => { try { await navigator.clipboard.writeText(t); sc.textContent = 'Copié. Colle-le dans ton contrat ou ton mail.'; } catch (x) { sc.className = 'mail'; sc.textContent = t; } };
+  const demande = 'Bonjour,\n\nPour préparer le contrat, il me manque : ' + M.join(', ') + '.\nPeux-tu compléter ta fiche puis me la renvoyer' + ' ?\n' + ADRESSE + '\n\nMerci';
+  ecran('Fiche reçue', titre(F), [
+    e('section', { class: 'carte' },
+      essai ? bt('enregistrer', 'Garder dans mon carnet', () => {}, false, { disabled: true, style: 'opacity:.6' }) : vieux ? bt('oeil', 'Voir la plus récente', () => aller(() => recue(deja), true)) : deja && !neuf ? e('p', { style: 'margin:0' }, 'Cette fiche est dans ton carnet.') : bt('enregistrer', neuf ? 'Mettre à jour mon carnet' : 'Garder dans mon carnet', ranger, false, { id: 'ranger' }),
+      F.t && !vieux ? bt('envoyer', 'Transmettre à un autre lieu', essai ? () => {} : () => aller(() => envoyer(F, false)), true, essai ? { disabled: true, style: 'opacity:.6' } : { id: 'transmettre-b' }) : null,
+      F.t ? null : e('p', { class: 'p', style: 'margin:12px 0 0' }, 'Cette personne demande que sa fiche ne soit pas transmise sans son accord.')),
+    vieux ? null : F.k === 'int' ? e('section', { class: 'carte' }, e('h2', null, 'Pour l’embaucher'), e('p', { style: 'margin:0' }, 'Envoie-lui la « Fiche d’embauche » depuis Sancho, dans les formulaires : naissance, sécurité sociale, adresse et IBAN reviennent chiffrés.')) : e('section', { class: 'carte' }, e('h2', null, 'Faire un contrat ou une convention'),
+      M.length ? e('p', null, 'Il manque : ' + M.join(', ') + '.') : e('p', null, 'Tout est là pour l’en-tête du contrat.'),
+      bt('lien', 'Copier les infos pour le contrat', () => clip(texteContrat(F)), true, { id: 'copier-contrat' }), M.length && !essai ? bt('mail', 'Copier une demande de ce qui manque', () => clip(demande), true, { id: 'demander' }) : null, sc,
+      e('p', { class: 'p', style: 'margin:10px 0 0' }, A_PART[F.k])),
+    vueFiche(F),
+    e('div', { style: 'text-align:center' },
+      !essai && !moi && !deja ? e('button', { type: 'button', class: 'lien', onclick: () => { MES.push(F); garder(); dire('Ta fiche est de retour sur ce téléphone.'); aller(() => mienne(F), true, 'fiche ' + F.id); } }, 'C’est ma fiche : la reprendre sur ce téléphone') : null,
+      !essai && deja && !vieux && !neuf ? effacer('Retirer de mon carnet', () => { CARNET = CARNET.filter(x => x.id !== F.id); garder(); dire('Fiche retirée du carnet.'); revenir(); }) : null),
+    e('p', { class: 'signe' }, 'Fiche faite avec Sancho')]);
+}
+
+/* ===== 7. Démarrage ===== */
+MES = nettoyer(MES); CARNET = nettoyer(CARNET); garder();
+const TA = [100, 125, 150]; let ta = +lire('rg-taille', 100); if (!TA.includes(ta)) ta = 100;
+const taille = () => { $('z').style.zoom = ta / 100; $('aa').title = 'Taille du texte : ' + ta + ' %'; }; taille();
+$('aa').onclick = () => { ta = TA[(TA.indexOf(ta) + 1) % 3]; poser('rg-taille', ta); taille(); };
+async function ouvrir() {
+  PILE = [accueil];
+  if (/^#[fg]./.test(location.hash)) {
+    const F = await deLien(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+    if (F) { const M = MES.find(x => x.id === F.id); if (M) { if (F.n > M.n) Object.assign(M, F), garder(); dire('C’est ta fiche.'); return aller(() => mienne(M), false, 'fiche ' + M.id); } return aller(() => recue(F)); }
+    dire('Ce lien est incomplet. Touche-le dans le mail, ou copie-le en entier.', true);
+  }
+  accueil();
+}
+addEventListener('hashchange', () => { if (/^#[fg]./.test(location.hash)) ouvrir(); });
+ouvrir();
+if ('serviceWorker' in navigator && EN_LIGNE) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script></body></html>
