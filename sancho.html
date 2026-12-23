@@ -6,7 +6,7 @@
 (async function () {
   var O = 'igor-365', N = 'espace-intermittent', B = 'sancho-donnees', M = document.getElementById('m');
   function msg(t, re) { M.textContent = t; if (re) { var b = document.createElement('button'); b.textContent = 'Réessayer'; b.onclick = function () { location.reload(); }; M.after(b); } }
-  var h = location.hash.slice(1).split('.'), id = h[0] || '', cle = h[1] || '';
+  var h = location.hash.slice(1).split('.'), id = h[0] || '', cle = h[1] || '', suivi = h[2] === 's'; if (suivi) M.textContent = 'Ouverture de votre page de suivi…';
   if (!/^[0-9a-f]{24}$/.test(id) || cle.length < 40) { msg('Adresse incomplète. Scanne de nouveau le QR code donné par le lieu.'); return; }
   var CK = 'sancho-l-' + id;
   function delai(p, ms) { return Promise.race([p, new Promise(function (_, ko) { setTimeout(function () { ko(new Error('délai')); }, ms); })]); }
@@ -25,7 +25,7 @@
   var o = null, garde = false;
   try { var bin = await lire(); o = await ouvrir(bin); try { var c = await caches.open('sancho-ligne'); await c.put('/' + CK, new Response(bin)); } catch (e) {} }
   catch (e) { try { var c2 = await caches.open('sancho-ligne'), r2 = await c2.match('/' + CK); if (r2) { o = await ouvrir(new Uint8Array(await r2.arrayBuffer())); garde = true; } } catch (e2) {} }
-  if (!o) { msg('Le planning ne se charge pas : vérifie que le téléphone a du réseau, puis réessaie.', true); return; }
+  if (!o) { msg(suivi ? 'Votre page de suivi n’est pas encore prête. Elle s’ouvre quelques minutes après l’envoi de la demande, ou dès que l’ordinateur du lieu est allumé.' : 'Le planning ne se charge pas : vérifie que le téléphone a du réseau, puis réessaie.', true); return; }
   try { localStorage.setItem(CK, JSON.stringify({ live: o.live || '' })); } catch (e) {}
   if (o.live && !(der && der.live === o.live) && await direct(o.live)) { location.replace(o.live); return; }
   window.__sanchoLigne = { t: o.t || 0, garde: garde, lien: location.href };
