@@ -9,11 +9,12 @@
 <meta name="claude:search" content="Page téléphone de Sancho pour remplir une fiche d'identité du spectacle (intermittent, compagnie, association, théâtre), la partager par mail, lien ou QR code, et garder les fiches reçues dans un carnet. Formulaire simple, clair ou sombre.">
 <link rel="manifest" href="fiche.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <style>
-/* apparence Sérigraphie de Sancho, la même pour toutes les fiches (couleurs de fonds/themes.json).
+/* apparence Sérigraphie de Sancho au départ ; « Changer l’apparence » en pose une autre (voir 6 bis, couleurs de fonds/themes.json).
    Titres : Archivo, licence SIL Open Font. Le dessin est un calque fixe, plus sûr sur téléphone que background-attachment. */
 @font-face{font-family:"Archivo titre";src:url(fonds/archivo-titre.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{color-scheme:dark;--fond:#101C2A;--papier:rgba(20,34,50,.9);--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--doux:#22374D;--acc:#EFE2C6;--acc-doux:#22374D;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+:root{color-scheme:dark;--fond:#101C2A;--papier:rgba(20,34,50,.9);--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--doux:#22374D;--acc:#EFE2C6;--acc-doux:#22374D;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--volet:#182839;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
 body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(16,28,42,.38),rgba(16,28,42,.58)),url(fonds/serigraphie.svg) 50% 0/cover no-repeat}
+html.app body::before{background:none}
 h1,h2,.nom{font-family:var(--titre);font-weight:800;letter-spacing:.01em}
 /* menu déroulant de Sancho (volet du téléphone, .dd-*) : jamais le menu du système */
 .dd-b{font:inherit;font-size:17px;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:11px 16px 11px 12px;border:1px solid var(--bord);border-radius:10px;background:var(--champ);color:inherit;text-align:left;cursor:pointer}
@@ -21,7 +22,7 @@ h1,h2,.nom{font-family:var(--titre);font-weight:800;letter-spacing:.01em}
 .dd-c{flex:none;width:9px;height:9px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg) translate(-2px,-2px)}
 #dd{--z:1;position:fixed;inset:auto 0 0;width:100%;max-width:600px;max-height:none;margin:0 auto;padding:0;border:0;background:none;color:var(--encre);overflow:visible}
 #dd::backdrop{background:rgba(5,10,16,.68)}
-.dd-bx{max-height:calc(78vh / var(--z));display:flex;flex-direction:column;background:#182839;border-top:3px solid var(--rouge);border-radius:18px 18px 0 0;padding:6px 0 calc(10px + env(safe-area-inset-bottom));animation:dd-m .2s ease-out}
+.dd-bx{max-height:calc(78vh / var(--z));display:flex;flex-direction:column;background:var(--volet);border-top:3px solid var(--rouge);border-radius:18px 18px 0 0;padding:6px 0 calc(10px + env(safe-area-inset-bottom));animation:dd-m .2s ease-out}
 @keyframes dd-m{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dd-bx{animation:none}}
 .dd-bx::before{content:"";flex:none;width:40px;height:4px;border-radius:2px;background:var(--bord);margin:6px auto 4px}
@@ -268,7 +269,8 @@ function accueil() {
         : /#[fg]/.test(coller.value) ? 'Ce lien est incomplet. Copie-le en entier depuis le mail.'
         : /fiche\.html/.test(coller.value) ? 'C’est l’adresse de la page, sans fiche dedans. Le lien d’une fiche est bien plus long : il est dans le mail reçu.'
         : 'Ce n’est pas le lien d’une fiche. Il est dans le mail reçu.'); }, true), souci),
-    e('p', { class: 'signe' }, 'Tout reste dans ce téléphone.')]);
+    e('p', { class: 'signe' }, 'Tout reste dans ce téléphone.'),
+    e('div', { style: 'text-align:center;margin-top:12px' }, e('button', { type: 'button', class: 'lien', id: 'apparence', onclick: () => aller(apparence) }, 'Changer l’apparence'))]);
 }
 
 function remplir(F) {
@@ -372,6 +374,38 @@ function recue(F, essai) {
       !essai && deja && !vieux && !neuf ? effacer('Retirer de mon carnet', () => { CARNET = CARNET.filter(x => x.id !== F.id); garder(); dire('Fiche retirée du carnet.'); revenir(); }) : null),
     e('p', { class: 'signe' }, 'Fiche faite avec Sancho')]);
 }
+
+/* ===== 6 bis. L'apparence : le même choix que la page intermittent et la note SSIAP (ei-app), gardé dans ce téléphone ===== */
+const FONDS = (EN_LIGNE ? '' : 'https://igor-365.github.io/espace-intermittent/') + 'fonds/';
+const rvb = c => { c = c.slice(1); if (c.length < 6) c = [...c].map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
+const lumi = c => { const [r, v, b] = rvb(c).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * v + .0722 * b; };
+const ecart = (a, b) => { const x = lumi(a), y = lumi(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const meler = (a, b, k) => { const A = rvb(a), B = rvb(b); return '#' + A.map((x, i) => Math.round(x * k + B[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+function habiller(T) {
+  const H = document.documentElement, r = H.style, ok = c => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c || '') ? c : '';
+  let st = $('app-fond'); if (st) st.remove(); r.cssText = ''; H.classList.remove('app');
+  const mt = c => document.querySelector('meta[name=theme-color]').setAttribute('content', c);
+  const f = ok(T && T.f), e1 = ok(T && T.e); if (!f || !e1) return mt('#101C2A');
+  const p = ok(T.p) || f, lisible = c => c && ecart(c, p) >= 4.5 && ecart(c, f) >= 4.5, a = lisible(ok(T.a)) ? T.a : e1, g = lisible(ok(T.g)) ? T.g : e1, d = meler(e1, p, .1), sombre = lumi(p) < .2;
+  const V = { fond: f, papier: 'rgba(' + rvb(p).join(',') + ',.88)', champ: f, encre: e1, gris: ecart(g, d) >= 4.5 ? g : e1, trait: meler(e1, p, .28), bord: meler(e1, p, .55), doux: d, acc: a, 'acc-doux': d, 'sur-acc': ecart(a, '#111111') > ecart(a, '#ffffff') ? '#111111' : '#ffffff', rouge: ok(T.a) || a, autre: ['#FFB4A6', '#9A1B12'].find(lisible) || e1, volet: p };
+  for (const k in V) r.setProperty('--' + k, V[k]);
+  if (T.ti && !/[<>{};]/.test(T.ti)) r.setProperty('--titre', T.ti);
+  r.setProperty('color-scheme', sombre ? 'dark' : 'light'); H.classList.add('app'); mt(f);
+  if (/^[a-z0-9-]{1,40}$/.test(T.d || '')) { st = e('style', { id: 'app-fond' }); document.head.append(st);
+    // le dessin va sur le calque fixe de la page, pas sur body : background-attachment saute sur certains téléphones
+    fetch(FONDS + T.d + '.css').then(x => x.ok ? x.text() : '').then(c => { st.textContent = c.replace(/(^|\})\s*body\{/gm, '$1html.app body::before{').replace(/background-attachment:[^;}]*/g, 'background-attachment:scroll'); }).catch(() => {}); }
+}
+function apparence() {
+  const cur = lire('ei-app', null), etat = e('p', { class: 'p', role: 'status' }, 'Chargement des apparences…'), z = e('div');
+  ecran('Apparence', 'Sancho', [e('section', { class: 'carte' }, e('h2', null, 'Apparence de la page'), z, etat)]);
+  fetch(FONDS + 'themes.json', { cache: 'no-cache' }).then(r => r.json()).then(J => {
+    const m = menu('app-choix', 'Apparence', J.map(x => [x.nom, x.nom]), (cur && cur.nom) || 'Sérigraphie');
+    etat.textContent = 'Le choix reste sur ce téléphone.';
+    z.replaceChildren(m, bt(null, 'Valider', () => { const x = J.find(y => y.nom === m.value); if (!x) return;
+      if (x.nom === 'Sérigraphie') { try { localStorage.removeItem('ei-app'); } catch (y) {} habiller(null); } else { const T = { ...x.th, nom: x.nom }; poser('ei-app', T); habiller(T); } revenir(); }, false, { id: 'app-ok' }));
+  }).catch(() => { etat.textContent = 'Pas de réseau : les apparences ne se chargent pas.'; });
+}
+habiller(lire('ei-app', null));
 
 /* ===== 7. Démarrage ===== */
 MES = nettoyer(MES); CARNET = nettoyer(CARNET); garder();
