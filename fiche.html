@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <!-- Sancho · Fiches d'identité (intermittent, compagnie, association, théâtre). © tous droits réservés.
-     Aucune donnée sur ce serveur : la fiche voyage dans l'adresse, après le #, et reste dans le téléphone. -->
+     Aucune donnée sur ce serveur : la fiche voyage dans l'adresse, après le #, et reste dans le téléphone.
+     Avec le QR code d'un lieu équipé de Sancho, elle part directement du téléphone à l'ordinateur de ce lieu. -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#101C2A">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma fiche">
@@ -154,8 +155,16 @@ const url = u => { u = texte(u); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.
 let MES = lire('sancho-mes-fiches', []), CARNET = lire('sancho-carnet', []), gardeOk = true;
 if (!Array.isArray(MES)) MES = []; if (!Array.isArray(CARNET)) CARNET = [];
 const nettoyer = L => L.map(propre).filter(Boolean);   // ce qui n'est plus dans les fiches s'efface aussi du téléphone
+// Les lieux dont on a visé le QR code (#s jeton/adresse/nom) : la fiche part chez eux directement. Seules les adresses Tailscale (*.ts.net) sont acceptées.
+let LIEUX = lire('sancho-lieux', []), PARTIS = lire('sancho-partis', {});
+if (!Array.isArray(LIEUX)) LIEUX = []; if (!PARTIS || typeof PARTIS !== 'object' || Array.isArray(PARTIS)) PARTIS = {};
+const lieuDe = h => { const m = /^#s([0-9a-f]{32})\/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.ts\.net(?::\d{2,5})?)\/(.*)$/.exec(h || ''); if (!m) return null; let n = ''; try { n = decodeURIComponent(m[3]).trim().slice(0, 40); } catch (x) {} return { j: m[1], h: m[2], n: n || 'ce lieu' }; };
+LIEUX = LIEUX.filter(L => L && lieuDe('#s' + L.j + '/' + L.h + '/') && typeof L.n === 'string');
+const noterLieu = L => { LIEUX = [L, ...LIEUX.filter(x => x.j !== L.j && !(x.h === L.h && x.n === L.n))].slice(0, 12); poser('sancho-lieux', LIEUX); };
+const portLieu = (L, vu) => 'https://' + L.h + '/fiche?f=' + L.j + (vu ? '&vu=1' : '');
 const garder = () => { gardeOk = poser('sancho-mes-fiches', MES) && poser('sancho-carnet', CARNET); };
 const champDe = (k, c) => FICHES[k].blocs.flatMap(b => b[1]).find(x => x[0] === c);
+const quand = iso => { const d = new Date(iso); return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + d.getHours() + 'h' + String(d.getMinutes()).padStart(2, '0'); };
 const manque = F => REQUIS[F.k].filter(c => !F.d[c]).map(c => champDe(F.k, c)[1].replace(/ :.*$/, '').toLowerCase().replace(/siret/, 'SIRET').replace(/ape$/, 'APE'));
 const titre = F => FICHES[F.k].titre(F.d) || 'Sans nom';
 // Une fiche reçue ne contient que ce que ses champs prévoient : le reste est écarté
@@ -269,7 +278,7 @@ function accueil() {
         : /#[fg]/.test(coller.value) ? 'Ce lien est incomplet. Copie-le en entier depuis le mail.'
         : /fiche\.html/.test(coller.value) ? 'C’est l’adresse de la page, sans fiche dedans. Le lien d’une fiche est bien plus long : il est dans le mail reçu.'
         : 'Ce n’est pas le lien d’une fiche. Il est dans le mail reçu.'); }, true), souci),
-    e('p', { class: 'signe' }, 'Tout reste dans ce téléphone.'),
+    e('p', { class: 'signe' }, 'Tout reste dans ce téléphone. Ta fiche ne part que quand tu l’envoies.'),
     e('div', { style: 'text-align:center;margin-top:12px' }, e('button', { type: 'button', class: 'lien', id: 'apparence', onclick: () => aller(apparence) }, 'Changer l’apparence'))]);
 }
 
@@ -324,24 +333,44 @@ function chercheStructure(F, note) {
 function mienne(F) {
   ecran('Ma fiche', titre(F), [
     e('section', { class: 'carte' }, bt('envoyer', 'Envoyer ma fiche', () => aller(() => envoyer(F, true)), false, { id: 'envoyer' }), bt('crayon', 'Modifier', () => aller(() => remplir(F)), true)),
+    LIEUX.filter(L => (PARTIS[F.id] || {})[L.j]).map(L => e('p', { class: 'dit' }, L.n + ' a reçu ta fiche ' + quand(PARTIS[F.id][L.j].le) + '.' + (PARTIS[F.id][L.j].n < F.n ? ' Tu l’as modifiée depuis.' : ''))),
     manque(F).length ? e('p', { class: 'dit' }, 'Pour un contrat, il manque encore : ' + manque(F).join(', ') + '.') : null,
     vueFiche(F),
-    e('p', { style: 'text-align:center' }, effacer('Effacer cette fiche', () => { MES = MES.filter(x => x.id !== F.id); garder(); dire('Fiche effacée de ce téléphone.'); revenir(); }))]);
+    e('p', { style: 'text-align:center' }, effacer('Effacer cette fiche', () => { delete PARTIS[F.id]; poser('sancho-partis', PARTIS); MES = MES.filter(x => x.id !== F.id); garder(); dire('Fiche effacée de ce téléphone.'); revenir(); }))]);
 }
 function effacer(t, f) { let sur = false; const b = e('button', { type: 'button', class: 'lien fin', onclick: () => { if (sur) return f(); sur = true; b.textContent = 'Toucher encore pour confirmer'; setTimeout(() => { sur = false; b.textContent = t; }, 4000); } }, t); return b; }
 
+// Envoi direct : « reçue » ne s'affiche que si le Sancho du lieu l'a confirmé
+function carteLieu(F, L) {
+  const z = e('section', { class: 'carte', 'data-lieu': L.j });
+  const partie = () => (PARTIS[F.id] || {})[L.j];
+  const dessin = (etat, cause) => { const P = partie(), change = P && P.n < F.n;
+    z.replaceChildren(e('h2', null, 'À ' + L.n),
+      etat === 'non' ? e('div', { class: 'dit non', role: 'alert', style: 'margin:0 0 12px' }, e('b', null, 'Pas partie.'), ' ' + (cause === 'ferme' ? 'Ce lien ne marche plus. Demande au lieu son nouveau QR code, ou envoie ta fiche par mail.' : 'L’ordinateur du lieu ne répond pas. Il est peut-être éteint, ou ton téléphone n’a pas de réseau. Ta fiche reste sur ce téléphone : réessaie plus tard, ou envoie-la par mail.')) : '',
+      P && etat !== 'non' ? e('div', { class: 'dit', role: 'status', style: 'margin:0 0 12px' }, e('b', null, change ? 'Tu as modifié ta fiche depuis.' : 'Envoyée et reçue.'), change ? ' ' + L.n + ' a encore celle du ' + quand(P.le) + '.' : ' ' + L.n + ' l’a reçue ' + quand(P.le) + '. Rien d’autre à faire.') : '',
+      etat === 'en' ? e('button', { type: 'button', class: 'b', disabled: true, style: 'opacity:.7' }, 'Envoi en cours…') : cause === 'ferme' ? '' : bt('envoyer', etat === 'non' ? 'Réessayer' : P ? (change ? 'Envoyer la nouvelle version' : 'Envoyer encore') : 'Envoyer à ' + L.n, go, !!P && !change && etat !== 'non', { class: 'b' + (P && !change && etat !== 'non' ? ' sec' : ''), 'data-go': '' }),
+      !P && !etat ? e('p', { class: 'p', style: 'margin:10px 0 0' }, 'Elle arrive directement dans le logiciel du lieu.') : ''); };
+  const go = async () => { dessin('en'); const ab = new AbortController(), h = setTimeout(() => ab.abort(), 20000), n = F.n; let r = 'non';
+    try { const R = await fetch(portLieu(L), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ fiche: propre(F) }), signal: ab.signal }); if (R.status === 410) r = 'ferme'; else if (R.ok && (await R.json()).ok) r = 'ok'; } catch (x) {}
+    clearTimeout(h);
+    if (r === 'ok') { (PARTIS[F.id] = PARTIS[F.id] || {})[L.j] = { le: new Date().toISOString(), n }; poser('sancho-partis', PARTIS); dessin(); } else dessin('non', r); };
+  dessin(); return z;
+}
 async function envoyer(F, amoi) {
   const l = await lien(F), corps = texteFiche(F, l), objet = 'Fiche ' + FICHES[F.k].nom.toLowerCase() + ' : ' + titre(F), st = e('p', { class: 'p', role: 'status', style: 'margin:10px 0 0' });
   const dest = e('input', { id: 'dest', type: 'email', placeholder: 'regie@theatre.fr', autocomplete: 'off' });
   const copier = async (t, quoi) => { try { await navigator.clipboard.writeText(t); st.textContent = quoi + ' copié. Colle-le dans ton message.'; } catch (x) { st.textContent = 'La copie est bloquée ici : appuie longtemps sur le texte ci-dessous pour le copier.'; } };
   const qr = e('div');
-  const faireQr = async () => { if (l.length > 1400) { qr.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, 'Cette fiche est trop longue pour un QR code facile à lire. Envoie-la par mail.')); return; }
+  const faireQr = async () => { const b = $('faire-qr'), dit = t => { b.lastChild.textContent = t; b.setAttribute('aria-expanded', t !== 'Montrer le QR code'); };
+    if (qr.firstChild) { qr.replaceChildren(); dit('Montrer le QR code'); return; } dit('Cacher le QR code');   // un deuxième appui le referme
+    if (l.length > 1400) { qr.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, 'Cette fiche est trop longue pour un QR code facile à lire. Envoie-la par mail.')); return; }
     if (!window.qrcode) await new Promise((ok, non) => document.head.append(e('script', { src: 'qrcode.js', onload: ok, onerror: non }))).catch(() => {});
     try { const q = qrcode(0, 'L'); q.addData(l); q.make(); const c = e('div', { class: 'qr', role: 'img', 'aria-label': 'QR code de la fiche' }); c.innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); qr.replaceChildren(c, e('p', { class: 'p', style: 'text-align:center;margin-top:8px' }, 'À scanner avec l’appareil photo de l’autre téléphone.')); }
     catch (x) { qr.replaceChildren(e('p', { class: 'p', style: 'margin-top:12px' }, 'QR code impossible ici. Envoie la fiche par mail.')); } };
   ecran(amoi ? 'Envoyer ma fiche' : 'Transmettre la fiche', titre(F), [
+    LIEUX.length ? LIEUX.slice(0, 3).map(L => carteLieu(F, L)) : e('p', { class: 'dit' }, 'Pour l’envoyer directement à un lieu, vise d’abord son QR code avec ton téléphone. Sinon, envoie-la par mail.'),
     e('section', { class: 'carte' }, e('h2', null, 'Par mail'), e('label', { class: 'c', for: 'dest' }, e('span', null, 'À qui (tu peux aussi le remplir dans ta messagerie)'), dest),
-      bt('mail', 'Préparer le mail', () => { location.href = 'mailto:' + encodeURIComponent(dest.value.trim()).replace('%40', '@') + '?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps); st.textContent = EN_LIGNE ? 'Le mail s’ouvre dans ta messagerie : vérifie-le et envoie-le.' : 'Dans cet essai, le mail peut ne pas s’ouvrir : regarde son texte plus bas, ou copie-le.'; }, false, { id: 'mailer' }),
+      bt('mail', 'Préparer le mail', () => { location.href = 'mailto:' + encodeURIComponent(dest.value.trim()).replace('%40', '@') + '?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(corps); st.textContent = EN_LIGNE ? 'Le mail s’ouvre dans ta messagerie. Ta fiche ne part que quand tu l’envoies depuis là-bas.' : 'Dans cet essai, le mail peut ne pas s’ouvrir : regarde son texte plus bas, ou copie-le.'; }, false, { id: 'mailer' }),
       bt('lien', 'Copier le texte du mail', () => copier(corps, 'Texte'), true), st),
     e('section', { class: 'carte' }, e('h2', null, 'Autrement'),
       navigator.share && EN_LIGNE ? bt('envoyer', 'SMS, WhatsApp…', () => navigator.share({ title: objet, text: titre(F) + ' : ma fiche, envoyée avec Sancho', url: l }).catch(() => {}), true) : null,
@@ -414,6 +443,11 @@ const taille = () => { $('z').style.zoom = ta / 100; $('aa').title = 'Taille du 
 $('aa').onclick = () => { ta = TA[(TA.indexOf(ta) + 1) % 3]; poser('rg-taille', ta); taille(); };
 async function ouvrir() {
   PILE = [accueil];
+  if (/^#s/.test(location.hash)) { const L = lieuDe(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+    if (L) { noterLieu(L); fetch(portLieu(L, 1), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '' }).catch(() => {});
+      if (MES.length === 1) return aller(() => envoyer(MES[0], true));
+      dire(MES.length ? 'Choisis ta fiche, puis envoie-la à ' + L.n + '.' : 'Remplis ta fiche, puis envoie-la à ' + L.n + '. Elle arrive directement chez eux.'); }
+    else dire('Ce lien est incomplet. Vise de nouveau le QR code du lieu.', true); }
   if (/^#[fg]./.test(location.hash)) {
     const F = await deLien(location.hash); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
     if (F) { const M = MES.find(x => x.id === F.id); if (M) { if (F.n > M.n) Object.assign(M, F), garder(); dire('C’est ta fiche.'); return aller(() => mienne(M), false, 'fiche ' + M.id); } return aller(() => recue(F)); }
@@ -421,7 +455,7 @@ async function ouvrir() {
   }
   accueil();
 }
-addEventListener('hashchange', () => { if (/^#[fg]./.test(location.hash)) ouvrir(); });
+addEventListener('hashchange', () => { if (/^#[fgs]./.test(location.hash)) ouvrir(); });
 ouvrir();
 if ('serviceWorker' in navigator && EN_LIGNE) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script></body></html>
