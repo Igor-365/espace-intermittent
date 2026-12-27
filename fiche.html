@@ -13,8 +13,8 @@
 /* apparence Sérigraphie de Sancho au départ ; « Changer l’apparence » en pose une autre (voir 6 bis, couleurs de fonds/themes.json).
    Titres : Archivo, licence SIL Open Font. Le dessin est un calque fixe, plus sûr sur téléphone que background-attachment. */
 @font-face{font-family:"Archivo titre";src:url(fonds/archivo-titre.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{color-scheme:dark;--fond:#101C2A;--papier:rgba(20,34,50,.9);--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--doux:#22374D;--acc:#EFE2C6;--acc-doux:#22374D;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--volet:#182839;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
-body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(16,28,42,.38),rgba(16,28,42,.58)),url(fonds/serigraphie.svg) 50% 0/cover no-repeat}
+:root{color-scheme:dark;--fond:#101C2A;--papier:#142231;--champ:#101C2A;--encre:#EFE2C6;--gris:#CFCCC5;--trait:#3C5470;--bord:#7F96B0;--doux:#22374D;--acc:#EFE2C6;--acc-doux:#22374D;--sur-acc:#101C2A;--rouge:#D33A2C;--autre:#FFA08F;--volet:#182839;--titre:"Archivo titre","Archivo Narrow","Arial Narrow",system-ui,sans-serif}
+body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(rgba(16,28,42,.13),rgba(16,28,42,.2)),url(fonds/serigraphie.svg) 50% 0/cover no-repeat}
 html.app body::before{background:none}
 h1,h2,.nom{font-family:var(--titre);font-weight:800;letter-spacing:.01em}
 /* menu déroulant de Sancho (volet du téléphone, .dd-*) : jamais le menu du système */
@@ -36,6 +36,7 @@ h1,h2,.nom{font-family:var(--titre);font-weight:800;letter-spacing:.01em}
 @media (hover:hover){.dd-i:hover{background:var(--doux)}}.dd-i:active{background:var(--doux)}.dd-i[aria-selected=true]{background:var(--doux);font-weight:700}
 .dd-i[aria-selected=true]::after{content:"";flex:none;width:8px;height:14px;margin-right:4px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg) translate(-2px,-2px)}
 .dd-i.rien{color:var(--gris)}
+.dd-g{padding:18px 12px 8px;font-size:17px;font-weight:700;color:var(--acc)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:var(--fond)}
@@ -241,13 +242,13 @@ function menu(id, nom, choix, val, change, effacer) {
   const poserV = x => { const c = choix.find(y => y[0] === x); b.value = x; v.textContent = c ? c[1] : x || 'Choisir'; b.classList.toggle('vide', !x); b.setAttribute('aria-label', nom + ' : ' + v.textContent); };
   b.onclick = () => {
     const fermer = () => D.close(), prendre = x => { poserV(x); fermer(); if (change) change(x); };
-    const L = choix.map(([x, t, i]) => e('button', { type: 'button', class: 'dd-i', role: 'option', 'data-v': x, 'aria-selected': x === b.value ? 'true' : 'false', onclick: () => prendre(x) }, i ? ico(i) : null, e('span', { class: 'dd-n' }, t)));
-    const l = e('div', { class: 'dd-l', role: 'listbox', 'aria-label': nom }, L, effacer && b.value ? e('button', { type: 'button', class: 'dd-i rien', onclick: () => prendre('') }, 'Effacer ce choix') : null);
+    const G = [], L = choix.map(([x, t, i, g]) => e('button', { type: 'button', class: 'dd-i', role: 'option', 'data-v': x, 'data-g': g || null, 'aria-selected': x === b.value ? 'true' : 'false', onclick: () => prendre(x) }, i ? ico(i) : null, e('span', { class: 'dd-n' }, t)));
+    const l = e('div', { class: 'dd-l', role: 'listbox', 'aria-label': nom }, L.flatMap((x, i) => { const g = choix[i][3]; if (!g || i && choix[i - 1][3] === g) return [x]; const t = e('div', { class: 'dd-g', role: 'presentation' }, g); G.push(t); return [t, x]; }), effacer && b.value ? e('button', { type: 'button', class: 'dd-i rien', onclick: () => prendre('') }, 'Effacer ce choix') : null);
     const bx = e('div', { class: 'dd-bx' }, e('div', { class: 'dd-h' }, e('h2', null, nom), e('button', { type: 'button', class: 'dd-x', 'aria-label': 'Fermer', onclick: fermer }, ico('fermer'))),
-      choix.length > 8 ? e('input', { class: 'dd-q', type: 'search', placeholder: 'Chercher dans la liste…', 'aria-label': 'Chercher dans la liste', oninput: ev => L.forEach(x => { x.hidden = !sansAccent(x.textContent).includes(sansAccent(ev.target.value)); }) }) : null, l);
+      choix.length > 8 ? e('input', { class: 'dd-q', type: 'search', placeholder: 'Chercher dans la liste…', 'aria-label': 'Chercher dans la liste', oninput: ev => { L.forEach(x => { x.hidden = !sansAccent(x.textContent).includes(sansAccent(ev.target.value)); }); G.forEach(t => { t.hidden = !L.some(x => !x.hidden && x.dataset.g === t.textContent); }); } }) : null, l);
     const D = e('dialog', { id: 'dd', 'aria-label': nom, style: '--z:' + ta / 100 }, bx); bx.style.zoom = ta / 100;
     D.onclick = ev => { if (ev.target === D) fermer(); };
-    D.onkeydown = ev => { const s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (!s) return; ev.preventDefault(); const V = [...l.children].filter(x => !x.hidden), i = V.indexOf(document.activeElement); if (V.length) V[i < 0 ? 0 : (i + s + V.length) % V.length].focus(); };
+    D.onkeydown = ev => { const s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (!s) return; ev.preventDefault(); const V = [...l.querySelectorAll('button')].filter(x => !x.hidden), i = V.indexOf(document.activeElement); if (V.length) V[i < 0 ? 0 : (i + s + V.length) % V.length].focus(); };
     D.onclose = () => { D.remove(); document.documentElement.style.overflow = ''; b.focus({ preventScroll: true }); };
     document.body.append(D); document.documentElement.style.overflow = 'hidden'; D.showModal();
     const la = L.find(x => x.getAttribute('aria-selected') === 'true') || L[0]; la.focus(); la.scrollIntoView({ block: 'nearest' });
@@ -410,25 +411,33 @@ const rvb = c => { c = c.slice(1); if (c.length < 6) c = [...c].map(x => x + x).
 const lumi = c => { const [r, v, b] = rvb(c).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * v + .0722 * b; };
 const ecart = (a, b) => { const x = lumi(a), y = lumi(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 const meler = (a, b, k) => { const A = rvb(a), B = rvb(b); return '#' + A.map((x, i) => Math.round(x * k + B[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+// apparences animées : le même dessin qui bouge que sur le téléphone de Sancho, chargé seulement s'il est choisi
+function fondAnime(d) {
+  window.__fondVoulu = d; if (window.sanchoFond) sanchoFond(d);
+  else if (d && !$('fond-anime-js')) document.head.append(e('script', { id: 'fond-anime-js', src: FONDS + 'anime.js' }));
+}
 function habiller(T) {
+  fondAnime('');
   const H = document.documentElement, r = H.style, ok = c => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c || '') ? c : '';
   let st = $('app-fond'); if (st) st.remove(); r.cssText = ''; H.classList.remove('app');
   const mt = c => document.querySelector('meta[name=theme-color]').setAttribute('content', c);
   const f = ok(T && T.f), e1 = ok(T && T.e); if (!f || !e1) return mt('#101C2A');
   const p = ok(T.p) || f, lisible = c => c && ecart(c, p) >= 4.5 && ecart(c, f) >= 4.5, a = lisible(ok(T.a)) ? T.a : e1, g = lisible(ok(T.g)) ? T.g : e1, d = meler(e1, p, .1), sombre = lumi(p) < .2;
-  const V = { fond: f, papier: 'rgba(' + rvb(p).join(',') + ',.88)', champ: f, encre: e1, gris: ecart(g, d) >= 4.5 ? g : e1, trait: meler(e1, p, .28), bord: meler(e1, p, .55), doux: d, acc: a, 'acc-doux': d, 'sur-acc': ecart(a, '#111111') > ecart(a, '#ffffff') ? '#111111' : '#ffffff', rouge: ok(T.a) || a, autre: ['#FFB4A6', '#9A1B12'].find(lisible) || e1, volet: p };
+  const V = { fond: f, papier: meler(p, f, .93), champ: f, encre: e1, gris: ecart(g, d) >= 4.5 ? g : e1, trait: meler(e1, p, .28), bord: meler(e1, p, .55), doux: d, acc: a, 'acc-doux': d, 'sur-acc': ecart(a, '#111111') > ecart(a, '#ffffff') ? '#111111' : '#ffffff', rouge: ok(T.a) || a, autre: ['#FFB4A6', '#9A1B12'].find(lisible) || e1, volet: p };
   for (const k in V) r.setProperty('--' + k, V[k]);
   if (T.ti && !/[<>{};]/.test(T.ti)) r.setProperty('--titre', T.ti);
   r.setProperty('color-scheme', sombre ? 'dark' : 'light'); H.classList.add('app'); mt(f);
+  if (T.nom === 'Vermeil') T.d = 'vermeil';
   if (/^[a-z0-9-]{1,40}$/.test(T.d || '')) { st = e('style', { id: 'app-fond' }); document.head.append(st);
     // le dessin va sur le calque fixe de la page, pas sur body : background-attachment saute sur certains téléphones
-    fetch(FONDS + T.d + '.css').then(x => x.ok ? x.text() : '').then(c => { st.textContent = c.replace(/(^|\})\s*body\{/gm, '$1html.app body::before{').replace(/background-attachment:[^;}]*/g, 'background-attachment:scroll'); }).catch(() => {}); }
+    fetch(FONDS + T.d + '.css').then(x => x.ok ? x.text() : '').then(c => { st.textContent = c.replace(/(^|\})\s*body\{/gm, '$1html.app body::before{').replace(/background-attachment:[^;}]*/g, 'background-attachment:scroll'); }).catch(() => {});
+    fondAnime(T.d); }
 }
 function apparence() {
   const cur = lire('ei-app', null), etat = e('p', { class: 'p', role: 'status' }, 'Chargement des apparences…'), z = e('div');
   ecran('Apparence', 'Sancho', [e('section', { class: 'carte' }, e('h2', null, 'Apparence de la page'), z, etat)]);
   fetch(FONDS + 'themes.json', { cache: 'no-cache' }).then(r => r.json()).then(J => {
-    const m = menu('app-choix', 'Apparence', J.map(x => [x.nom, x.nom]), (cur && cur.nom) || 'Sérigraphie');
+    const m = menu('app-choix', 'Apparence', J.map(x => [x.nom, x.nom, null, x.fam]), (cur && cur.nom) || 'Sérigraphie');
     etat.textContent = 'Le choix reste sur ce téléphone.';
     z.replaceChildren(m, bt(null, 'Valider', () => { const x = J.find(y => y.nom === m.value); if (!x) return;
       if (x.nom === 'Sérigraphie') { try { localStorage.removeItem('ei-app'); } catch (y) {} habiller(null); } else { const T = { ...x.th, nom: x.nom }; poser('ei-app', T); habiller(T); } revenir(); }, false, { id: 'app-ok' }));
