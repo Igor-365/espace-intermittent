@@ -1,5 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr"><head>
+<html lang="fr"><head><meta charset="utf-8"><style>html.calme body{opacity:0!important}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}@media print{html.calme body{opacity:1!important}}</style><script id="calme">(function(){ // 31/12 : la page se montre une seule fois, finie, déjà sur sa couleur de fond
+ var h=document.documentElement,K='sancho-fond',t0=Date.now(),f='',der=0,imgs=null,fini=false;
+ function ok(c){return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c||'')||/^rgb\([\d, ]+\)$/.test(c||'')?c:''}
+ try{f=ok((JSON.parse(localStorage.getItem('ei-app')||'null')||{}).f)}catch(e){}
+ if(!f)try{var m=/^#\d([\w-]{30,})/.exec(location.hash);if(m){var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';f=ok((JSON.parse(atob(s)).th||{}).f)}}catch(e){}
+ if(!f)try{f=ok(localStorage.getItem(K))}catch(e){}
+ if(f)h.style.setProperty('background',f,'important');
+ h.classList.add('calme');
+ var obs=null;try{obs=new MutationObserver(function(){der=Date.now()});obs.observe(h,{childList:true,subtree:true,characterData:true})}catch(e){}
+ function fonds(){var L=[];try{[[h,null],[document.body,null],[document.body,'::before'],[document.body,'::after']].forEach(function(x){(getComputedStyle(x[0],x[1]).backgroundImage.match(/url\("?[^")]+/g)||[]).forEach(function(u){L.push(u.replace(/^url\("?/,''))})})}catch(e){}return L}
+ function pret(){if(document.readyState!=='complete'||Date.now()-der<130)return false;
+  var a=document.getElementById('app-fond');if(a&&!a.textContent)return false;
+  var L=[].slice.call(document.querySelectorAll('link[rel=stylesheet]'));for(var i=0;i<L.length;i++)if(!L[i].sheet)return false;
+  if(!imgs){imgs=[];fonds().forEach(function(u){var g=new Image(),o={fait:false};imgs.push(o);g.onload=g.onerror=function(){o.fait=true};g.src=u})}
+  return imgs.every(function(o){return o.fait})&&(!document.fonts||document.fonts.status!=='loading')}
+ function montrer(){if(fini)return;fini=true;clearInterval(n);if(obs)obs.disconnect();var va=function(){h.classList.remove('calme');h.style.removeProperty('background')};
+  try{if(document.startViewTransition&&!document.hidden){var vt=document.startViewTransition(va);['ready','finished','updateCallbackDone'].forEach(function(k){vt[k].catch(function(){})})}else va()}catch(e){va()}
+  setTimeout(function(){try{va()}catch(e){}
+  try{var b=getComputedStyle(document.body).backgroundColor,c=/, 0\)$|transparent/.test(b)?getComputedStyle(h).backgroundColor:b;if(ok(c))localStorage.setItem(K,c)}catch(e){}},500)}
+ var n=setInterval(function(){try{if(pret()||Date.now()-t0>3000)montrer()}catch(e){montrer()}},30);
+})();</script>
 <!-- Sancho · Fiches d'identité (intermittent, compagnie, association, théâtre). © tous droits réservés.
      Aucune donnée sur ce serveur : la fiche voyage dans l'adresse, après le #, et reste dans le téléphone.
      Avec le QR code d'un lieu équipé de Sancho, elle part directement du téléphone à l'ordinateur de ce lieu. -->
