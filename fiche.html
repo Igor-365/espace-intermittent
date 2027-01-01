@@ -457,7 +457,7 @@ function apparence() {
   const cur = lire('ei-app', null), etat = e('p', { class: 'p', role: 'status' }, 'Chargement des apparences…'), z = e('div');
   ecran('Apparence', 'Sancho', [e('section', { class: 'carte' }, e('h2', null, 'Apparence de la page'), z, etat)]);
   fetch(FONDS + 'themes.json', { cache: 'no-cache' }).then(r => r.json()).then(J => {
-    const m = menu('app-choix', 'Apparence', J.map(x => [x.nom, x.nom, null, x.fam]), (cur && cur.nom) || 'Sérigraphie');
+    const m = menu('app-choix', 'Apparence', J.map(x => [x.nom, x.nom, null, x.fam]), (cur && (cur.nom === 'Boulevard' ? 'Riviera' : cur.nom)) || 'Sérigraphie');
     etat.textContent = 'Le choix reste sur ce téléphone.';
     z.replaceChildren(m, bt(null, 'Valider', () => { const x = J.find(y => y.nom === m.value); if (!x) return;
       if (x.nom === 'Sérigraphie') { try { localStorage.removeItem('ei-app'); } catch (y) {} habiller(null); } else { const T = { ...x.th, nom: x.nom }; poser('ei-app', T); habiller(T); } revenir(); }, false, { id: 'app-ok' }));
